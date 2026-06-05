@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Library Center | Faculty Members</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl font-bold uppercase">Faculty Members</h1></header>
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 space-y-6">
+      <div>
+        <p class="text-sm text-gray-600 mb-2">Bibliographies currently checked out</p>
+        <div class="rounded-lg border-2 border-[#556B2F] bg-[#EAEAF2] p-6 text-center">No Bibliographies currently Checked Out</div>
+      </div>
+      <div class="border border-gray-200 rounded-lg overflow-hidden">
+        <div class="bg-[#EAEAF2] px-4 py-2 font-bold text-sm border-b border-gray-200">Place Hold:</div>
+        <div class="p-4 flex flex-wrap items-center gap-3 text-sm">
+          <label class="font-medium">Barcode Number:</label>
+          <input id="barcode" type="text" class="rounded-lg border border-gray-300 px-3 py-2 flex-grow max-w-xs" placeholder="Enter barcode" />
+          <button id="searchBtn" class="text-[#004D20] font-semibold hover:underline">Search</button>
+          <button id="holdBtn" class="rounded border border-gray-400 px-4 py-1.5 text-gray-600 hover:bg-gray-50">Hold</button>
+        </div>
+      </div>
+      <div>
+        <div class="rounded-lg border-2 border-[#556B2F] bg-[#EAEAF2] p-6 text-center">No Bibliographies currently on Hold</div>
+      </div>
+      <a href="My Library.html" class="inline-block text-sm text-[#004D20] hover:underline">Back to My Library</a>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const code = document.getElementById('barcode').value.trim();
+      if (!code) { alert('Please enter a barcode number.'); return; }
+      alert(`Searching catalogue for barcode: ${code}`);
+    });
+    document.getElementById('holdBtn').addEventListener('click', () => {
+      const code = document.getElementById('barcode').value.trim();
+      if (!code) { alert('Please enter a barcode number before placing a hold.'); return; }
+      alert(`Hold placed on barcode: ${code}`);
+    });
+  </script>
+</body>
+</html>

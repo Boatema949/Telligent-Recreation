@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add & Drop | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-base md:text-xl font-bold uppercase tracking-wide">School Of Engineering</h1>
+    <div class="flex items-center gap-4">
+      <button id="notificationBtn" class="relative text-gray-200 hover:text-white focus:outline-none p-1">
+        <i class="fa-solid fa-bell text-lg"></i>
+        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+      </button>
+      <div class="relative">
+        <button id="profileBtn" class="flex items-center space-x-2 text-gray-200 hover:text-white focus:outline-none">
+          <span class="text-sm font-medium">Mr. Emmanuel Dwamena</span>
+          <i class="fa-solid fa-caret-down text-xs"></i>
+        </button>
+        <div id="profileMenu" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-lg shadow-xl border border-gray-200 text-gray-700 py-2 overflow-hidden z-50">
+          <a href="#" class="block px-4 py-2 text-sm text-[#004D20] hover:bg-gray-50">Manage Account</a>
+          <a href="#" class="block px-4 py-2 text-sm text-[#004D20] hover:bg-gray-50">Account Preferences</a>
+          <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="max-w-2xl mx-auto mb-6">
+      <div class="relative flex items-center bg-white rounded-full shadow-sm border border-gray-200 overflow-hidden px-4 py-2">
+        <input id="pageSearch" type="text" placeholder="Search add/drop records..." class="w-full bg-transparent pr-4 text-gray-700 placeholder-gray-400 focus:outline-none" />
+        <button id="pageSearchBtn" class="bg-[#004D20] text-white rounded-full p-3 hover:bg-[#003816] transition">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Add & Drop</h2>
+          <p class="text-sm text-gray-500">Process course additions and drops for students.</p>
+        </div>
+        <button id="submitRequestBtn" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#003816] transition">
+          <i class="fa-solid fa-paper-plane"></i>
+          Submit Request
+        </button>
+      </div>
+
+      <form id="addDropForm" class="grid gap-6 md:grid-cols-2">
+        <label class="space-y-2 text-sm text-gray-600">
+          Student ID
+          <input id="studentId" type="text" placeholder="Enter student ID" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        </label>
+        <label class="space-y-2 text-sm text-gray-600">
+          Course Code
+          <input id="courseCode" type="text" placeholder="e.g. CSE101" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        </label>
+        <label class="space-y-2 text-sm text-gray-600 md:col-span-2">
+          Action
+          <select id="actionType" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
+            <option value="add">Add Course</option>
+            <option value="drop">Drop Course</option>
+          </select>
+        </label>
+        <label class="space-y-2 text-sm text-gray-600 md:col-span-2">
+          Reason or Notes
+          <textarea id="reason" rows="4" placeholder="Enter notes for the request" class="w-full rounded-2xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none"></textarea>
+        </label>
+      </form>
+
+      <div id="feedbackMessage" class="mt-6 hidden rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"></div>
+
+      <div class="mt-8 overflow-x-auto rounded-xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
+            <tr>
+              <th class="px-4 py-3">#</th>
+              <th class="px-4 py-3">Student ID</th>
+              <th class="px-4 py-3">Course</th>
+              <th class="px-4 py-3">Action</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="historyTable" class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">1</td>
+              <td class="px-4 py-4">01151234D</td>
+              <td class="px-4 py-4">CSE101</td>
+              <td class="px-4 py-4">Add Course</td>
+              <td class="px-4 py-4"><span class="rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs">Completed</span></td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">2</td>
+              <td class="px-4 py-4">01151079D</td>
+              <td class="px-4 py-4">MAT205</td>
+              <td class="px-4 py-4">Drop Course</td>
+              <td class="px-4 py-4"><span class="rounded-full bg-yellow-100 text-yellow-700 px-3 py-1 text-xs">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-gray-400 border-t border-gray-200 bg-white">
+    <p><span class="text-black font-semibold">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+
+  <script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    const addDropForm = document.getElementById('addDropForm');
+    const feedbackMessage = document.getElementById('feedbackMessage');
+    const submitRequestBtn = document.getElementById('submitRequestBtn');
+    const pageSearch = document.getElementById('pageSearch');
+    const historyTable = document.getElementById('historyTable');
+
+    profileBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      profileMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => profileMenu.classList.add('hidden'));
+
+    submitRequestBtn.addEventListener('click', () => {
+      const studentId = document.getElementById('studentId').value.trim();
+      const courseCode = document.getElementById('courseCode').value.trim();
+      const actionType = document.getElementById('actionType').value;
+      const reason = document.getElementById('reason').value.trim();
+
+      if (!studentId || !courseCode || !reason) {
+        feedbackMessage.textContent = 'Please complete Student ID, Course Code, and Reason before submitting the request.';
+        feedbackMessage.classList.remove('hidden', 'border-green-200', 'bg-green-50', 'text-green-800');
+        feedbackMessage.classList.add('border-red-200', 'bg-red-50', 'text-red-700');
+        return;
+      }
+
+      feedbackMessage.textContent = `Request submitted successfully for ${studentId}: ${actionType === 'add' ? 'Add' : 'Drop'} ${courseCode}.`;
+      feedbackMessage.classList.remove('hidden', 'border-red-200', 'bg-red-50', 'text-red-700');
+      feedbackMessage.classList.add('border-green-200', 'bg-green-50', 'text-green-800');
+
+      const newRow = document.createElement('tr');
+      newRow.className = 'hover:bg-gray-50 transition';
+      newRow.innerHTML = `
+        <td class="px-4 py-4">${historyTable.querySelectorAll('tr').length + 1}</td>
+        <td class="px-4 py-4">${studentId}</td>
+        <td class="px-4 py-4">${courseCode}</td>
+        <td class="px-4 py-4">${actionType === 'add' ? 'Add Course' : 'Drop Course'}</td>
+        <td class="px-4 py-4"><span class="rounded-full bg-yellow-100 text-yellow-700 px-3 py-1 text-xs">Pending</span></td>
+      `;
+      historyTable.prepend(newRow);
+      addDropForm.reset();
+    });
+
+    pageSearch.addEventListener('input', () => {
+      const query = pageSearch.value.trim().toLowerCase();
+      Array.from(historyTable.querySelectorAll('tr')).forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

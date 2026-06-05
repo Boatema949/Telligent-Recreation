@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Score Sheet | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Score Sheet</h1>
+    <button id="exportBtn" class="inline-flex items-center gap-2 rounded-full bg-white text-[#004D20] px-5 py-3 text-sm font-semibold hover:bg-[#E5E7EB] transition">
+      <i class="fa-solid fa-file-export"></i>
+      Export Score Sheet
+    </button>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Score Sheet Management</h2>
+          <p class="text-sm text-gray-500">Browse and manage course score sheets for your department.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full sm:w-auto">
+          <input id="scoreSearch" type="text" placeholder="Search student or course" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+          <select id="levelFilter" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
+            <option value="all">All Levels</option>
+            <option value="100">100 Level</option>
+            <option value="200">200 Level</option>
+            <option value="300">300 Level</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
+            <tr>
+              <th class="px-4 py-3">Student ID</th>
+              <th class="px-4 py-3">Name</th>
+              <th class="px-4 py-3">Course</th>
+              <th class="px-4 py-3">Score</th>
+              <th class="px-4 py-3">Grade</th>
+              <th class="px-4 py-3">Semester</th>
+            </tr>
+          </thead>
+          <tbody id="scoreTable" class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4 font-semibold">01151234D</td>
+              <td class="px-4 py-4">Emilia N.</td>
+              <td class="px-4 py-4">CSE203</td>
+              <td class="px-4 py-4">82</td>
+              <td class="px-4 py-4">A</td>
+              <td class="px-4 py-4">First</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4 font-semibold">01151347D</td>
+              <td class="px-4 py-4">Daniel K.</td>
+              <td class="px-4 py-4">MTH102</td>
+              <td class="px-4 py-4">75</td>
+              <td class="px-4 py-4">B+</td>
+              <td class="px-4 py-4">Second</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4 font-semibold">01151489D</td>
+              <td class="px-4 py-4">Sandra T.</td>
+              <td class="px-4 py-4">PHY305</td>
+              <td class="px-4 py-4">68</td>
+              <td class="px-4 py-4">B</td>
+              <td class="px-4 py-4">First</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-black">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+
+  <script>
+    const scoreSearch = document.getElementById('scoreSearch');
+    const scoreTable = document.getElementById('scoreTable');
+    const levelFilter = document.getElementById('levelFilter');
+
+    scoreSearch.addEventListener('input', filterRows);
+    levelFilter.addEventListener('change', filterRows);
+
+    function filterRows() {
+      const query = scoreSearch.value.toLowerCase();
+      const level = levelFilter.value;
+      Array.from(scoreTable.querySelectorAll('tr')).forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowLevel = row.children[5].textContent.trim();
+        const matchesText = query === '' || text.includes(query);
+        const matchesLevel = level === 'all' || rowLevel === level;
+        row.style.display = matchesText && matchesLevel ? '' : 'none';
+      });
+    }
+
+    document.getElementById('exportBtn').addEventListener('click', () => {
+      alert('Score sheet export started.');
+    });
+  </script>
+</body>
+</html>

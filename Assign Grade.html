@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assign Grade | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Assign Grade</h1>
+    <button id="saveBtn" class="inline-flex items-center gap-2 rounded-full bg-white text-[#004D20] px-5 py-3 text-sm font-semibold hover:bg-[#E5E7EB] transition">
+      <i class="fa-solid fa-save"></i>
+      Save Assignment
+    </button>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Assign Grade to Student</h2>
+          <p class="text-sm text-gray-500">Enter the student record and submit a grade for the selected course.</p>
+        </div>
+        <div class="text-sm text-gray-500">Use the form below to record or update grades.</div>
+      </div>
+
+      <form id="assignForm" class="grid gap-6 lg:grid-cols-2">
+        <label class="space-y-2 text-sm text-gray-600">
+          Student ID
+          <input id="studentId" type="text" placeholder="Enter student ID" class="w-full rounded-xl border border-gray-300 px-3 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        </label>
+        <label class="space-y-2 text-sm text-gray-600">
+          Student Name
+          <input id="studentName" type="text" placeholder="Enter student name" class="w-full rounded-xl border border-gray-300 px-3 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        </label>
+        <label class="space-y-2 text-sm text-gray-600">
+          Course Code
+          <input id="courseCode" type="text" placeholder="e.g. CSE204" class="w-full rounded-xl border border-gray-300 px-3 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        </label>
+        <label class="space-y-2 text-sm text-gray-600">
+          Grade
+          <select id="grade" class="w-full rounded-xl border border-gray-300 px-3 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
+            <option value="A">A</option>
+            <option value="B+">B+</option>
+            <option value="B">B</option>
+            <option value="C+">C+</option>
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="F">F</option>
+          </select>
+        </label>
+        <label class="space-y-2 text-sm text-gray-600 lg:col-span-2">
+          Comments
+          <textarea id="comments" rows="4" placeholder="Enter feedback or comments" class="w-full rounded-2xl border border-gray-300 px-3 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none"></textarea>
+        </label>
+      </form>
+
+      <div id="assignFeedback" class="mt-6 hidden rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"></div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-black">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+
+  <script>
+    const saveBtn = document.getElementById('saveBtn');
+    const assignFeedback = document.getElementById('assignFeedback');
+
+    saveBtn.addEventListener('click', () => {
+      const studentId = document.getElementById('studentId').value.trim();
+      const studentName = document.getElementById('studentName').value.trim();
+      const courseCode = document.getElementById('courseCode').value.trim();
+      const grade = document.getElementById('grade').value;
+      const comments = document.getElementById('comments').value.trim();
+
+      if (!studentId || !studentName || !courseCode) {
+        assignFeedback.textContent = 'Please complete student ID, name and course code before saving.';
+        assignFeedback.classList.remove('hidden');
+        assignFeedback.classList.add('border-red-200', 'bg-red-50', 'text-red-700');
+        return;
+      }
+
+      assignFeedback.textContent = `Grade ${grade} assigned to ${studentName} (${studentId}) for ${courseCode}.`;
+      assignFeedback.classList.remove('hidden', 'border-red-200', 'bg-red-50', 'text-red-700');
+      assignFeedback.classList.add('border-green-200', 'bg-green-50', 'text-green-800');
+    });
+  </script>
+</body>
+</html>

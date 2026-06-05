@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programmes | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Programmes</h1>
+    <div class="flex items-center gap-4">
+      <button class="relative text-gray-200 hover:text-white p-1 focus:outline-none">
+        <i class="fa-solid fa-bell text-lg"></i>
+        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+      </button>
+      <div class="flex items-center gap-2 text-sm text-gray-200">
+        <span>Mr. Emmanuel Dwamena</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Programmes</h2>
+          <p class="text-sm text-gray-500">Review available academic programmes and specializations.</p>
+        </div>
+        <button id="actionBtn" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition">
+          <i class="fa-solid fa-arrow-right"></i>
+          New Programme
+        </button>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3 mb-6">
+        <div class="rounded-2xl border border-[#D1FAE5] bg-[#ECFDF5] p-4"><p class="text-sm text-[#166534]">Items</p><p class="mt-2 text-3xl font-bold text-[#065F46]">12</p></div><div class="rounded-2xl border border-[#D1FAE5] bg-[#ECFDF5] p-4"><p class="text-sm text-[#166534]">Open</p><p class="mt-2 text-3xl font-bold text-[#065F46]">4</p></div><div class="rounded-2xl border border-[#D1FAE5] bg-[#ECFDF5] p-4"><p class="text-sm text-[#166534]">Pending</p><p class="mt-2 text-3xl font-bold text-[#065F46]">2</p></div>
+      </div>
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <input id="pageSearch" type="text" placeholder="Search programmes..." class="w-full sm:w-2/3 rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        <select id="pageFilter" class="w-full sm:w-auto rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
+          <option value="all">All</option>
+          <option value="active">Active</option>
+          <option value="pending">Pending</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
+            <tr>
+              <th class="px-4 py-3">Programme</th><th class="px-4 py-3">Level</th><th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="pageTable" class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50 transition"><td class="px-4 py-4">BSc Computer Science</td><td class="px-4 py-4">Undergraduate</td><td class="px-4 py-4 text-green-700 font-semibold">Published</td></tr><tr class="hover:bg-gray-50 transition"><td class="px-4 py-4">BSc Accounting</td><td class="px-4 py-4">Undergraduate</td><td class="px-4 py-4 text-amber-700 font-semibold">Draft</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="pageFeedback" class="mt-4 hidden rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"></p>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-black">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+  <script>
+    const pageSearch = document.getElementById('pageSearch');
+    const pageFilter = document.getElementById('pageFilter');
+    const pageTable = document.getElementById('pageTable');
+    const pageFeedback = document.getElementById('pageFeedback');
+
+    pageSearch.addEventListener('input', filterRows);
+    pageFilter.addEventListener('change', filterRows);
+
+    function filterRows() {
+      const query = pageSearch.value.toLowerCase();
+      const filter = pageFilter.value;
+      Array.from(pageTable.rows).forEach(row => {
+        const rowText = row.textContent.toLowerCase();
+        const status = row.cells.length > 0 ? row.cells[row.cells.length - 1].textContent.toLowerCase() : '';
+        const showByText = query === '' || rowText.includes(query);
+        const showByStatus = filter === 'all' || status.includes(filter);
+        row.style.display = showByText && showByStatus ? '' : 'none';
+      });
+    }
+
+    document.getElementById('actionBtn').addEventListener('click', () => {
+      pageFeedback.textContent = 'Programme creation workflow opened.';
+      pageFeedback.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

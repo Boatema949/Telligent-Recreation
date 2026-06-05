@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Of Engineering - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 flex justify-between items-center shadow-md relative z-50">
+    <h1 class="text-base md:text-xl font-bold tracking-wide uppercase">School Of Engineering</h1>
+    
+    <div class="flex items-center space-x-4 md:space-x-6 relative">
+      
+      <div class="relative inline-block">
+        <button id="notificationBtn" class="relative text-gray-200 hover:text-white transition focus:outline-none p-1 flex items-center">
+          <i class="fa-solid fa-bell text-lg md:text-xl"></i>
+          <span class="absolute top-1 right-1 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+        </button>
+
+        <div id="notificationMenu" class="hidden absolute right-0 mt-3 w-72 md:w-80 bg-white rounded-lg shadow-xl border border-gray-200 text-gray-800 overflow-hidden z-50">
+          <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200 bg-white">
+            <span class="font-bold text-gray-900 text-base">Notifications</span>
+            <a href="#" class="text-sm font-semibold text-[#1E40AF] hover:underline">See all</a>
+          </div>
+          <div class="px-4 py-6 bg-white text-gray-500 text-sm font-normal text-left">
+            No new notifications
+          </div>
+        </div>
+      </div>
+
+      <div class="relative inline-block">
+        <button id="profileBtn" class="flex items-center space-x-1.5 cursor-pointer group focus:outline-none py-1">
+          <span class="text-xs md:text-sm font-medium text-gray-200 group-hover:text-white transition">Mr. Emmanuel Dwamena</span>
+          <i class="fa-solid fa-caret-down text-[10px] md:text-xs text-gray-300 group-hover:text-white transition"></i>
+        </button>
+
+        <div id="profileMenu" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-md shadow-xl border border-gray-200 text-gray-700 py-1 overflow-hidden z-50">
+          <div class="px-4 py-3 border-b border-gray-100 bg-white text-left">
+            <span class="text-sm text-gray-400 font-normal">Welcome back!</span>
+          </div>
+          <div class="py-1 bg-white text-sm font-normal text-left">
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
+              <i class="fa-solid fa-user w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Manage Account</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
+              <i class="fa-solid fa-bell w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Notifications</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
+              <i class="fa-solid fa-gear w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Account Preferences</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition border-b border-gray-100">
+              <i class="fa-solid fa-headset w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Support Center</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-[#DC2626] hover:bg-red-50 transition font-semibold">
+              <i class="fa-solid fa-right-from-bracket w-5 text-center text-lg text-[#DC2626]"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    
+    <div class="max-w-xl mx-auto mb-6 md:mb-8">
+      <div class="relative flex items-center bg-white rounded-full shadow-sm border border-gray-200 overflow-hidden pl-5 pr-1.5 py-1">
+        <input 
+          id="searchField"
+          type="text" 
+          placeholder="Search icons..." 
+          class="w-full bg-transparent pr-4 text-gray-700 placeholder-gray-400 focus:outline-none text-sm md:text-base"
+        >
+        <button id="searchBtn" class="bg-[#004D20] text-white rounded-full hover:bg-opacity-90 transition flex items-center justify-center w-9 h-9 md:w-11 md:h-11 shrink-0">
+          <i class="fa-solid fa-magnifying-glass text-xs md:text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-col lg:flex-row gap-6">
+      
+      <aside class="w-full lg:w-64 shrink-0 bg-white rounded-xl shadow-sm border border-gray-100 p-3 md:p-4">
+        <h2 class="hidden lg:block text-xs font-bold text-gray-400 uppercase tracking-wider px-3 mb-3">Navigation</h2>
+        
+        <nav class="flex flex-row flex-nowrap lg:flex-col gap-1 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <a href="#" class="flex items-center space-x-2 lg:space-x-3 px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-gray-600 hover:bg-gray-50 transition whitespace-nowrap">
+            <i class="fa-solid fa-house text-gray-400 w-4 lg:w-5"></i>
+            <span>Home</span>
+          </a>
+          <a href="#" class="flex items-center space-x-2 lg:space-x-3 px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-gray-600 hover:bg-gray-50 transition whitespace-nowrap">
+            <i class="fa-solid fa-user-gear text-gray-400 w-4 lg:w-5"></i>
+            <span>Find Student</span>
+          </a>
+          <a href="#" class="flex items-center space-x-2 lg:space-x-3 px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-gray-600 hover:bg-gray-50 transition whitespace-nowrap">
+            <i class="fa-solid fa-laptop-file text-gray-400 w-4 lg:w-5"></i>
+            <span>Applications</span>
+          </a>
+          <a href="#" class="flex items-center space-x-2 lg:space-x-3 px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-gray-600 hover:bg-gray-50 transition whitespace-nowrap">
+            <i class="fa-solid fa-chart-bar text-gray-400 w-4 lg:w-5"></i>
+            <span>Reports</span>
+          </a>
+          <a href="#" class="flex items-center space-x-2 lg:space-x-3 px-3 py-2 rounded-lg text-xs md:text-sm font-semibold text-[#004D20] bg-green-50 border-b-2 lg:border-b-0 lg:border-l-4 border-[#004D20] whitespace-nowrap">
+            <i class="fa-solid fa-folder-open text-[#004D20] w-4 lg:w-5"></i>
+            <span>Grades</span>
+          </a>
+          <a href="#" class="flex items-center space-x-2 lg:space-x-3 px-3 py-2 rounded-lg text-xs md:text-sm font-medium text-gray-600 hover:bg-gray-50 transition whitespace-nowrap">
+            <i class="fa-solid fa-toggle-on text-gray-400 w-4 lg:w-5"></i>
+            <span>Switchboard</span>
+          </a>
+        </nav>
+      </aside>
+
+      <section class="flex-1 bg-white rounded-xl shadow-sm border border-gray-100 p-4 md:p-6">
+        
+        <div id="dashboardGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-4">
+          
+          <a href="Search Students.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-magnifying-glass text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Search Student</span>
+          </a>
+
+          <a href="Applications.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-table-cells-large text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Applications</span>
+          </a>
+
+          <a href="Probation reports.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-square-plus text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Probation</span>
+          </a>
+
+          <a href="Submitted Grades.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-square-check text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Submitted Grades</span>
+          </a>
+
+          <a href="Unsubmitted Grades.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-folder-minus text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Un-Submitted</span>
+          </a>
+
+          <a href="Published Grades.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-circle-check text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Published</span>
+          </a>
+
+          <a href="Resits.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-file-signature text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Resits</span>
+          </a>
+
+          <a href="results.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-key text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Results</span>
+          </a>
+
+          <a href="Courses.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-briefcase text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Courses</span>
+          </a>
+
+          <a href="Archived courses.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-box-archive text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Archived Courses</span>
+          </a>
+
+          <a href="Program Detail.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-display text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Program Detail</span>
+          </a>
+
+          <a href="Timetable.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-calendar-days text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Time Table</span>
+          </a>
+
+          <a href="Grade Analysis.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-chart-gantt text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Grade Analysis</span>
+          </a>
+
+          <a href="COG.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-right-left text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">COG</span>
+          </a>
+
+          <a href="Lecturer stat.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-user-tie text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Lecturer Stat</span>
+          </a>
+
+          <a href="reports.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-print text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Reports</span>
+          </a>
+
+          <a href="Academic awards.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-cake-candles text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Academic Awards</span>
+          </a>
+
+          <a href="Graduate Report.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-graduation-cap text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Graduate Reports</span>
+          </a>
+
+          <a href="Switchboard recreation.html" class="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 rounded-xl hover:shadow-md hover:border-gray-300 transition text-center group item-card">
+            <i class="fa-solid fa-sliders text-xl md:text-2xl text-gray-700 mb-2.5 group-hover:scale-105 transition"></i>
+            <span class="text-xs font-medium text-gray-700 leading-tight">Switch Board</span>
+          </a>
+
+        </div>
+
+        <div id="noResultsMessage" class="hidden text-center py-12 text-gray-400 text-sm font-normal">
+          <i class="fa-solid fa-box-open text-3xl mb-3 block text-gray-300"></i>
+          No matching menu options found.
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="mt-12 pb-8 text-center text-xs text-gray-400 font-normal">
+    <p>iCampus! Powered by <a href="#" class="text-[#004D20] hover:underline font-medium">Telligent (GH) Systems Ltd.</a></p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // --- Dropdown Panels Architecture Handling ---
+      const notificationBtn = document.getElementById('notificationBtn');
+      const notificationMenu = document.getElementById('notificationMenu');
+      const profileBtn = document.getElementById('profileBtn');
+      const profileMenu = document.getElementById('profileMenu');
+
+      // Functional drop toggle logic
+      notificationBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notificationMenu.classList.toggle('hidden');
+        profileMenu.classList.add('hidden'); // Hide companion menu
+      });
+
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+        notificationMenu.classList.add('hidden'); // Hide companion menu
+      });
+
+      // Close all dropdown menus immediately upon clicking anywhere outside of them
+      document.addEventListener('click', () => {
+        notificationMenu.classList.add('hidden');
+        profileMenu.classList.add('hidden');
+      });
+
+      // Prevent spontaneous menu close clicks inside window bounds
+      notificationMenu.addEventListener('click', (e) => e.stopPropagation());
+      profileMenu.addEventListener('click', (e) => e.stopPropagation());
+
+
+      // --- Realtime Input Search Filter Engine ---
+      const searchField = document.getElementById('searchField');
+      const itemCards = document.querySelectorAll('.item-card');
+      const noResultsMessage = document.getElementById('noResultsMessage');
+
+      searchField.addEventListener('input', () => {
+        const query = searchField.value.toLowerCase().trim();
+        let totalVisible = 0;
+
+        itemCards.forEach(card => {
+          const matchTitle = card.getAttribute('data-title') || '';
+          
+          if (query === '' || matchTitle.includes(query)) {
+            card.style.display = 'flex'; // Restore card element to flow layout view
+            totalVisible++;
+          } else {
+            card.style.display = 'none';  // Safe complete window content hidden layer extraction
+          }
+        });
+
+        // Toggle visibility state for empty result message
+        if (totalVisible === 0 && query !== '') {
+          noResultsMessage.classList.remove('hidden');
+        } else {
+          noResultsMessage.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

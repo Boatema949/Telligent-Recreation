@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff Administrator | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Staff Administrator</h1>
+    <div class="flex items-center gap-4"><button class="relative text-gray-200 hover:text-white p-1"><i class="fa-solid fa-bell text-lg"></i><span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span></button><div class="flex items-center gap-2 text-sm text-gray-200"><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down"></i></div></div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div><h2 class="text-2xl font-bold text-gray-900">Staff Accounts</h2><p class="text-sm text-gray-500 mt-2">View staff login access and account details.</p></div>
+        <a href="Switchboard recreation.html" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition"><i class="fa-solid fa-house"></i>Switchboard</a>
+      </div>
+    </section>
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+        <label class="text-sm text-gray-600">Show <select id="pageSize" class="rounded-lg border border-gray-300 px-3 py-2"><option>10</option><option>25</option><option>50</option></select> entries</label>
+        <div class="flex gap-3"><input id="staffSearch" type="text" placeholder="Search staff..." class="rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" /><button id="clearSearch" class="rounded-xl border border-gray-300 px-5 py-3 hover:bg-gray-50">Cancel</button></div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="min-w-full border border-gray-200 text-sm">
+          <thead class="bg-gray-800 text-white"><tr><th class="px-4 py-3 text-left">#</th><th class="px-4 py-3 text-left">User ID</th><th class="px-4 py-3 text-left">User Name</th><th class="px-4 py-3 text-left">Last Login</th><th class="px-4 py-3 text-left">Department</th><th class="px-4 py-3 text-left">Faculty</th><th class="px-4 py-3 text-left">View</th></tr></thead>
+          <tbody id="staffRows" class="divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+      <div class="mt-4 flex items-center justify-between text-sm text-gray-500"><span id="staffCount"></span><div class="flex gap-2"><button class="rounded border px-3 py-2">Previous</button><button class="rounded border bg-gray-50 px-3 py-2">1</button><button class="rounded border px-3 py-2">Next</button></div></div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    const staff = [
+      ['edwamena', 'Mr. Emmanuel Dwamena', '05-Jun-2026', 'Dept Of Electrical And Computer Engineering', 'School Of Engineering'],
+      ['SHATSU', 'Hatsu Sylvester', '07-Nov-2023', '', ''],
+      ['s.swallah', 'Shakiru Swallah', '20-Aug-2025', 'Biomedical Equipment Technology', 'Faculty Of Applied Arts']
+    ];
+    const tbody = document.getElementById('staffRows');
+    const search = document.getElementById('staffSearch');
+    function render() {
+      const term = search.value.trim().toLowerCase();
+      const rows = staff.filter((row) => row.join(' ').toLowerCase().includes(term));
+      tbody.innerHTML = rows.map((row, idx) => `<tr class="${idx % 2 ? 'bg-gray-50' : 'bg-white'}"><td class="px-4 py-3">${idx + 1}</td><td class="px-4 py-3">${row[0]}</td><td class="px-4 py-3">${row[1]}</td><td class="px-4 py-3">${row[2]}</td><td class="px-4 py-3">${row[3]}</td><td class="px-4 py-3">${row[4]}</td><td class="px-4 py-3"><button class="text-[#006838] font-semibold">Detail</button></td></tr>`).join('');
+      document.getElementById('staffCount').textContent = `Showing ${rows.length ? 1 : 0} to ${rows.length} of ${rows.length} entries`;
+    }
+    search.addEventListener('input', render);
+    document.getElementById('clearSearch').addEventListener('click', () => { search.value = ''; render(); });
+    render();
+  </script>
+</body>
+</html>

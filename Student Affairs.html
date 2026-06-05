@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Affairs | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Student Affairs</h1>
+    <div class="flex items-center gap-4"><button class="relative text-gray-200 hover:text-white p-1"><i class="fa-solid fa-bell text-lg"></i><span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span></button><div class="flex items-center gap-2 text-sm text-gray-200"><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down"></i></div></div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div><h2 class="text-2xl font-bold text-gray-900">Student Affairs</h2><p class="text-sm text-gray-500 mt-2">Handle notices, residence changes, complaints, student history and affairs reports.</p></div>
+        <a href="Switchboard recreation.html" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition"><i class="fa-solid fa-house"></i>Switchboard</a>
+      </div>
+    </section>
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <input id="pageSearch" type="text" placeholder="Search student affairs tools..." class="mb-5 w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <a href="Complaints.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FEF9C3] text-[#CA8A04]"><i class="fa-regular fa-comment text-3xl"></i></div><p class="text-sm font-semibold">Complaints</p></a>
+        <a href="Change Residence.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3F4F6] text-[#4B5563]"><i class="fa-solid fa-right-left text-3xl"></i></div><p class="text-sm font-semibold">Change Residence</p></a>
+        <a href="Find Student.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#DBEAFE] text-[#1D4ED8]"><i class="fa-solid fa-magnifying-glass text-3xl"></i></div><p class="text-sm font-semibold">Find Student</p></a>
+        <a href="Students History.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3F4F6] text-[#525252]"><i class="fa-solid fa-clock-rotate-left text-3xl"></i></div><p class="text-sm font-semibold">Students' History</p></a>
+        <a href="International Students.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#CCFBF1] text-[#0F766E]"><i class="fa-solid fa-handshake text-3xl"></i></div><p class="text-sm font-semibold">Int. Students</p></a>
+        <a href="Notice Board.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#166534]"><i class="fa-solid fa-bullhorn text-3xl"></i></div><p class="text-sm font-semibold">Notice Board</p></a>
+        <a href="Student Affairs Reports.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E0F2FE] text-[#0369A1]"><i class="fa-solid fa-chart-column text-3xl"></i></div><p class="text-sm font-semibold">Reports</p></a>
+      </div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    const input = document.getElementById('pageSearch');
+    input.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase();
+      document.querySelectorAll('.card-item').forEach((card) => card.style.display = card.textContent.toLowerCase().includes(term) ? '' : 'none');
+    });
+  </script>
+</body>
+</html>

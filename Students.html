@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Students</h1>
+    <div class="flex items-center gap-4">
+      <button class="relative text-gray-200 hover:text-white p-1 focus:outline-none">
+        <i class="fa-solid fa-bell text-lg"></i>
+        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+      </button>
+      <div class="flex items-center gap-2 text-sm text-gray-200">
+        <span>Mr. Emmanuel Dwamena</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Student Directory</h2>
+          <p class="text-sm text-gray-500">Browse and manage student records for the faculty.</p>
+        </div>
+        <button id="addStudent" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition">
+          <i class="fa-solid fa-user-plus"></i>
+          Add Student
+        </button>
+      </div>
+      <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <input id="studentSearch" type="text" placeholder="Search students..." class="w-full sm:w-2/3 rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        <select id="studentLevel" class="w-full sm:w-auto rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
+          <option value="all">All Levels</option>
+          <option value="100">100 Level</option>
+          <option value="200">200 Level</option>
+          <option value="300">300 Level</option>
+          <option value="400">400 Level</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
+            <tr>
+              <th class="px-4 py-3">Student ID</th>
+              <th class="px-4 py-3">Name</th>
+              <th class="px-4 py-3">Program</th>
+              <th class="px-4 py-3">Level</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable" class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4 font-semibold">01151234D</td>
+              <td class="px-4 py-4">Emilia N.</td>
+              <td class="px-4 py-4">Computer Science</td>
+              <td class="px-4 py-4">200</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4 font-semibold">01151347D</td>
+              <td class="px-4 py-4">Daniel K.</td>
+              <td class="px-4 py-4">Mathematics</td>
+              <td class="px-4 py-4">100</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4 font-semibold">01151489D</td>
+              <td class="px-4 py-4">Sandra T.</td>
+              <td class="px-4 py-4">Physics</td>
+              <td class="px-4 py-4">300</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p id="studentFeedback" class="mt-4 hidden rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"></p>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-black">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+  <script>
+    const studentSearch = document.getElementById('studentSearch');
+    const studentLevel = document.getElementById('studentLevel');
+    const studentTable = document.getElementById('studentTable');
+    const studentFeedback = document.getElementById('studentFeedback');
+
+    studentSearch.addEventListener('input', filterStudents);
+    studentLevel.addEventListener('change', filterStudents);
+
+    function filterStudents() {
+      const query = studentSearch.value.toLowerCase();
+      const level = studentLevel.value;
+      Array.from(studentTable.rows).forEach(row => {
+        const text = row.textContent.toLowerCase();
+        const rowLevel = row.cells[3].textContent.trim();
+        const matchesText = query === '' || text.includes(query);
+        const matchesLevel = level === 'all' || rowLevel === level;
+        row.style.display = matchesText && matchesLevel ? '' : 'none';
+      });
+    }
+
+    document.getElementById('addStudent').addEventListener('click', () => {
+      studentFeedback.textContent = 'Add student workflow opened.';
+      studentFeedback.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

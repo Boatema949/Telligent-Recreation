@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Of Engineering - COG Search Records</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 flex justify-between items-center shadow-md relative z-50">
+    <h1 class="text-base md:text-xl font-bold tracking-wide uppercase">School Of Engineering</h1>
+    
+    <div class="flex items-center space-x-4 md:space-x-6 relative">
+      
+      <div class="relative inline-block">
+        <button id="notificationBtn" class="relative text-gray-200 hover:text-white transition focus:outline-none p-1 flex items-center">
+          <i class="fa-solid fa-bell text-lg md:text-xl"></i>
+          <span class="absolute top-1 right-1 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+        </button>
+
+        <div id="notificationMenu" class="hidden absolute right-0 mt-3 w-72 md:w-80 bg-white rounded-lg shadow-xl border border-gray-200 text-gray-800 overflow-hidden z-50">
+          <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200 bg-white">
+            <span class="font-bold text-gray-900 text-base">Notifications</span>
+            <a href="#" class="text-sm font-semibold text-[#1E40AF] hover:underline">See all</a>
+          </div>
+          <div class="px-4 py-6 bg-white text-gray-500 text-sm font-normal text-left">
+            No new notifications
+          </div>
+        </div>
+      </div>
+
+      <div class="relative inline-block">
+        <button id="profileBtn" class="flex items-center space-x-1.5 cursor-pointer group focus:outline-none py-1">
+          <span class="text-xs md:text-sm font-medium text-gray-200 group-hover:text-white transition">Mr. Emmanuel Dwamena</span>
+          <i class="fa-solid fa-caret-down text-[10px] md:text-xs text-gray-300 group-hover:text-white transition"></i>
+        </button>
+
+        <div id="profileMenu" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-md shadow-xl border border-gray-200 text-gray-700 py-1 overflow-hidden z-50">
+          <div class="px-4 py-3 border-b border-gray-100 bg-white text-left">
+            <span class="text-sm text-gray-400 font-normal">Welcome back!</span>
+          </div>
+          <div class="py-1 bg-white text-sm font-normal text-left">
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
+              <i class="fa-solid fa-user w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Manage Account</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
+              <i class="fa-solid fa-bell w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Notifications</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
+              <i class="fa-solid fa-gear w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Account Preferences</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition border-b border-gray-100">
+              <i class="fa-solid fa-headset w-5 text-center text-lg text-[#2563EB]"></i>
+              <span>Support Center</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-[#DC2626] hover:bg-red-50 transition font-semibold">
+              <i class="fa-solid fa-right-from-bracket w-5 text-center text-lg text-[#DC2626]"></i>
+              <span>Logout</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-10">
+    
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden p-6 md:p-8">
+      
+      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-3 pb-6 border-b border-gray-100">
+        <input 
+          type="text" 
+          placeholder="Search name of user requesting, Student or Course" 
+          class="w-full md:w-5/12 px-4 py-2 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400"
+        >
+        <div class="flex items-center space-x-2">
+          <button type="button" class="bg-blue-600 text-white font-medium text-sm px-6 py-2 rounded hover:bg-blue-700 transition">
+            Search
+          </button>
+          <button type="button" class="bg-white text-gray-700 border border-gray-300 font-medium text-sm px-5 py-2 rounded hover:bg-gray-50 transition">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-5 text-sm text-gray-600">
+        <div class="flex items-center space-x-2">
+          <span>Show</span>
+          <div class="relative">
+            <select class="appearance-none pl-3 pr-8 py-1 border border-gray-300 bg-white rounded focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 text-sm">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+            <i class="fa-solid fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none"></i>
+          </div>
+          <span>entries</span>
+        </div>
+
+        <div class="flex items-center space-x-2">
+          <label for="tableSearch">Search:</label>
+          <input 
+            id="tableSearch" 
+            type="text" 
+            class="px-3 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400"
+          >
+        </div>
+      </div>
+
+      <div class="text-left py-1 text-xs font-medium text-red-600">
+        No record found
+      </div>
+
+      <div class="overflow-x-auto border border-gray-200 rounded-lg mt-2">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="bg-gray-50 border-b border-gray-200 text-gray-700 font-bold tracking-wide select-none">
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>#</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5 text-gray-700"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Course ID</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Student ID</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Student Name</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Reason</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Old Marks</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>New Marks</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Semester</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Date</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 border-r border-gray-200 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Requested By</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+              <th class="p-3 whitespace-nowrap">
+                <div class="flex items-center justify-between space-x-2 cursor-pointer hover:text-gray-900">
+                  <span>Select</span>
+                  <div class="flex flex-col text-[9px] leading-none text-gray-400">
+                    <i class="fa-solid fa-caret-up mb-0.5"></i>
+                    <i class="fa-solid fa-caret-down"></i>
+                  </div>
+                </div>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="bg-white">
+            <tr class="border-b border-gray-200">
+              <td colspan="11" class="p-8 text-center text-sm text-gray-500 font-normal">
+                No data available in table
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 text-xs text-gray-500 font-normal">
+        <div>
+          Showing 0 to 0 of 0 entries
+        </div>
+        <div class="flex items-center space-x-4">
+          <button type="button" class="text-gray-400 cursor-not-allowed hover:text-gray-600 transition font-medium">Previous</button>
+          <button type="button" class="text-gray-400 cursor-not-allowed hover:text-gray-600 transition font-medium">Next</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="mt-12 pb-8 text-center text-xs text-gray-400 font-normal">
+    <p>iCampus! Powered by <a href="#" class="text-[#004D20] hover:underline font-medium">Telligent (GH) Systems Ltd.</a></p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const notificationBtn = document.getElementById('notificationBtn');
+      const notificationMenu = document.getElementById('notificationMenu');
+      const profileBtn = document.getElementById('profileBtn');
+      const profileMenu = document.getElementById('profileMenu');
+
+      // Initialize state switches for notifications overlay
+      notificationBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notificationMenu.classList.toggle('hidden');
+        profileMenu.classList.add('hidden');
+      });
+
+      // Initialize state switches for standard user profiling lists
+      profileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileMenu.classList.toggle('hidden');
+        notificationMenu.classList.add('hidden');
+      });
+
+      // Handle general clicks away from overlay boundaries safely
+      document.addEventListener('click', () => {
+        notificationMenu.classList.add('hidden');
+        profileMenu.classList.add('hidden');
+      });
+
+      // Break recursive click routing paths inside menus
+      notificationMenu.addEventListener('click', (e) => e.stopPropagation());
+      profileMenu.addEventListener('click', (e) => e.stopPropagation());
+    });
+  </script>
+
+</body>
+</html>

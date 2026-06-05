@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings | iCampus Administrator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Settings</h1></header>
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6 space-y-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <h2 class="mb-4 text-lg font-bold text-gray-900">Locked Out Users</h2>
+      <div class="grid gap-4 md:grid-cols-3">
+        <select id="role" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]"><option>All Profiles</option><option>Academic Dean</option><option>Faculty Members</option><option>Student</option></select>
+        <input id="filter" placeholder="Filter" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
+        <div class="flex gap-3"><button id="loadLocked" class="rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white">Load Locked out Users in Role</button><button id="clearBtn" class="rounded-full border border-gray-300 px-5 py-3 text-sm font-semibold">Cancel</button></div>
+      </div>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-gray-200">
+        <table class="min-w-full text-sm"><thead class="bg-gray-900 text-left text-white"><tr><th class="px-4 py-3">User ID</th><th class="px-4 py-3">Name</th><th class="px-4 py-3">Role</th><th class="px-4 py-3">Reason</th><th class="px-4 py-3">Action</th></tr></thead><tbody id="lockedRows" class="divide-y divide-gray-200"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</footer>
+  <script>
+    const lockedUsers = [
+      { id: '01120960D', name: 'DALMEIDA ISHMAEL', role: 'Student', reason: 'Too many failed attempts' },
+      { id: 'edwamena', name: 'Mr. Emmanuel Dwamena', role: 'Academic Dean', reason: 'Password expired' },
+      { id: 'SHATSU', name: 'Hatsu Sylvester', role: 'iCampus Administrator', reason: 'Manual lock' }
+    ];
+    function render() {
+      const query = filter.value.trim().toLowerCase();
+      const selectedRole = role.value;
+      const rows = lockedUsers.filter(user => (selectedRole === 'All Profiles' || user.role === selectedRole) && Object.values(user).join(' ').toLowerCase().includes(query));
+      lockedRows.innerHTML = rows.map(user => `<tr><td class="px-4 py-3">${user.id}</td><td class="px-4 py-3">${user.name}</td><td class="px-4 py-3">${user.role}</td><td class="px-4 py-3">${user.reason}</td><td class="px-4 py-3"><button class="rounded-full bg-green-100 px-3 py-1 text-xs text-green-700">Unlock</button></td></tr>`).join('');
+    }
+    loadLocked.addEventListener('click', render);
+    filter.addEventListener('input', render);
+    clearBtn.addEventListener('click', () => { filter.value = ''; role.value = 'All Profiles'; lockedRows.innerHTML = ''; });
+  </script>
+</body>
+</html>

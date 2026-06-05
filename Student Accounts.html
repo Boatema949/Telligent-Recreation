@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Accounts | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Student Accounts</h1><div class="text-sm text-gray-200">Mr. Emmanuel Dwamena</div></header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5"><h2 class="text-2xl font-bold text-gray-900">Account Directory</h2><input id="accountSearch" placeholder="Search accounts..." class="rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" /></div>
+      <div class="overflow-x-auto"><table class="min-w-full border border-gray-200 text-sm"><thead class="bg-gray-800 text-white"><tr><th class="px-4 py-3 text-left">Student ID</th><th class="px-4 py-3 text-left">Student Name</th><th class="px-4 py-3 text-left">Program</th><th class="px-4 py-3 text-left">Status</th><th class="px-4 py-3 text-left">Action</th></tr></thead><tbody id="rows"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    const accounts=[['01149347D','Ama Mensah','Computer Engineering','Active'],['01149295D','Kwesi Boateng','Electrical Engineering','Active'],['01138477D','Nadia Ali','Biomedical Engineering','Pending']];
+    const rows=document.getElementById('rows'),search=document.getElementById('accountSearch');
+    function render(){const term=search.value.toLowerCase();rows.innerHTML=accounts.filter(a=>a.join(' ').toLowerCase().includes(term)).map((a,i)=>`<tr class="${i%2?'bg-gray-50':'bg-white'}"><td class="px-4 py-3">${a[0]}</td><td class="px-4 py-3">${a[1]}</td><td class="px-4 py-3">${a[2]}</td><td class="px-4 py-3">${a[3]}</td><td class="px-4 py-3"><button class="text-[#006838] font-semibold">Detail</button></td></tr>`).join('');}
+    search.addEventListener('input',render);render();
+  </script>
+</body>
+</html>

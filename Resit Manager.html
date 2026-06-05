@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resit Manager | Faculty Members</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Faculty Members</h1>
+    <span class="text-xs text-gray-200">Version 4.0</span>
+  </header>
+  <div class="bg-white border-b border-gray-200 px-4 md:px-8 py-2 flex justify-end">
+    <button id="profileBtn" class="flex items-center gap-1 text-[#004D20] text-sm font-medium"><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down text-xs"></i></button>
+    <div id="profileMenu" class="hidden absolute right-8 mt-8 w-56 bg-white rounded-lg border shadow-xl z-50 py-2 text-sm"></div>
+  </div>
+  <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="bg-gradient-to-r from-[#DBEAFE] to-[#EFF6FF] border-b border-[#93C5FD] px-5 py-3 flex items-center gap-2">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#004D20] text-white text-sm font-bold">i</span>
+        <h2 class="font-bold text-[#004D20]">Resit Management</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+        <a href="Resit Courses.html" class="flex flex-col items-center justify-center p-10 hover:bg-[#F0FDF4] transition group">
+          <i class="fa-solid fa-box-open text-5xl text-[#92400E] mb-3"></i>
+          <span class="text-sm font-semibold text-[#92400E] group-hover:text-[#004D20]">Resit Courses</span>
+        </a>
+        <a href="Upload Sheet.html" class="flex flex-col items-center justify-center p-10 hover:bg-[#F0FDF4] transition group">
+          <span class="h-16 w-16 rounded-full bg-green-500 shadow-inner mb-3"></span>
+          <span class="text-sm font-semibold text-[#004D20]">Upload Sheet</span>
+        </a>
+        <a href="Faculty Members.html" class="flex flex-col items-center justify-center p-10 hover:bg-[#F0FDF4] transition group">
+          <i class="fa-solid fa-house text-5xl text-gray-500 mb-3"></i>
+          <span class="text-sm font-semibold text-[#92400E] group-hover:text-[#004D20]">Home</span>
+        </a>
+      </div>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+  <script src="faculty-shared.js"></script><script>initFacultyHeader();</script>
+</body>
+</html>

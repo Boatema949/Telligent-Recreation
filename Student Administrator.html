@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Administrator | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Student Administrator</h1>
+    <div class="flex items-center gap-4"><button class="relative text-gray-200 hover:text-white p-1"><i class="fa-solid fa-bell text-lg"></i><span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span></button><div class="flex items-center gap-2 text-sm text-gray-200"><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down"></i></div></div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div><h2 class="text-2xl font-bold text-gray-900">Student Account Administration</h2><p class="text-sm text-gray-500 mt-2">Manage student accounts, passwords, locked users, photos and messages.</p></div>
+        <a href="Switchboard recreation.html" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition"><i class="fa-solid fa-house"></i>Switchboard</a>
+      </div>
+    </section>
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <input id="pageSearch" type="text" placeholder="Search student admin tools..." class="mb-5 w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <a href="Student Accounts.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#E0F2FE] text-[#0369A1]"><i class="fa-solid fa-id-card text-2xl"></i></div><p class="text-sm font-semibold">Student Accounts</p></a>
+        <a href="Recover Password.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#DCFCE7] text-[#16A34A]"><i class="fa-solid fa-check text-2xl"></i></div><p class="text-sm font-semibold">Recover Password</p></a>
+        <a href="Lockedout Users.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FEF3C7] text-[#92400E]"><i class="fa-solid fa-key text-2xl"></i></div><p class="text-sm font-semibold">Lockedout Users</p></a>
+        <a href="Unconfirmed Users.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FEE2E2] text-[#B91C1C]"><i class="fa-solid fa-ban text-2xl"></i></div><p class="text-sm font-semibold">Unconfirmed Users</p></a>
+        <a href="Photo Portal.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ECFDF5] text-[#047857]"><i class="fa-solid fa-camera text-2xl"></i></div><p class="text-sm font-semibold">Photo Portal</p></a>
+        <a href="SMS Portal.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition"><div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#DBEAFE] text-[#1D4ED8]"><i class="fa-solid fa-mobile-screen text-2xl"></i></div><p class="text-sm font-semibold">SMS Portal</p></a>
+      </div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    const input = document.getElementById('pageSearch');
+    input.addEventListener('input', () => {
+      const term = input.value.trim().toLowerCase();
+      document.querySelectorAll('.card-item').forEach((card) => card.style.display = card.textContent.toLowerCase().includes(term) ? '' : 'none');
+    });
+  </script>
+</body>
+</html>

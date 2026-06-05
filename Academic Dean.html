@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Dean | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Academic Dean</h1>
+    <div class="flex items-center gap-4">
+      <button class="relative text-gray-200 hover:text-white focus:outline-none p-1">
+        <i class="fa-solid fa-bell text-lg"></i>
+        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+      </button>
+      <div class="flex items-center gap-2 text-sm text-gray-200">
+        <span>Mr. Emmanuel Dwamena</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+    </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Academic Dean</h2>
+          <p class="text-sm text-gray-500 mt-2">Access academic leadership tools and department summaries.</p>
+        </div>
+        <button class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition">Review Dashboard</button>
+      </div>
+    </div>
+
+    <div class="mb-6">
+      <div class="relative flex items-center bg-white rounded-full shadow-sm border border-gray-200 overflow-hidden px-4 py-2">
+        <input id="pageSearch" type="text" placeholder="Search dashboard items..." class="w-full bg-transparent pr-4 text-gray-700 placeholder-gray-400 focus:outline-none" />
+        <button id="searchBtn" class="bg-[#004D20] text-white rounded-full p-3 hover:bg-[#003816] transition">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button id="exportBtn" class="ml-3 bg-[#006838] text-white rounded-full px-4 py-2 text-sm hover:bg-[#00572e] transition">
+          <i class="fa-solid fa-file-csv mr-2"></i>Export List
+        </button>
+      </div>
+    </div>
+
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div id="cardGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"><a href="Department Head.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#D1FAE5; color:#065F46;"><i class="fa-solid fa-user-tie text-2xl"></i></div>
+        <p class="text-sm font-semibold text-gray-700">Department Head</p>
+      </a>
+<a href="Faculty Members.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#ECFDF5; color:#166534;"><i class="fa-solid fa-chalkboard-user text-2xl"></i></div>
+        <p class="text-sm font-semibold text-gray-700">Faculty Members</p>
+      </a>
+<a href="Programmes.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#E0F2FE; color:#0369A1;"><i class="fa-solid fa-graduation-cap text-2xl"></i></div>
+        <p class="text-sm font-semibold text-gray-700">Programmes</p>
+      </a>
+<a href="Quality Assurance.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
+        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#F0FDF4; color:#166534;"><i class="fa-solid fa-shield-check text-2xl"></i></div>
+        <p class="text-sm font-semibold text-gray-700">Quality Assurance</p>
+      </a></div>
+      <div class="mt-6 flex items-center justify-between">
+        <div id="pagination" class="flex items-center gap-2"></div>
+        <div class="text-sm text-gray-500">Showing <span id="showingCount">0</span> of <span id="totalCount">0</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+
+  <script>
+    const pageSearch = document.getElementById('pageSearch');
+    const searchBtn = document.getElementById('searchBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const cardGrid = document.getElementById('cardGrid');
+    const cardItems = Array.from(document.querySelectorAll('.card-item'));
+    const paginationEl = document.getElementById('pagination');
+    const showingCount = document.getElementById('showingCount');
+    const totalCount = document.getElementById('totalCount');
+
+    const PER_PAGE = 8;
+    let currentPage = 1;
+
+    function getFilteredItems() {
+      const q = pageSearch.value.trim().toLowerCase();
+      return cardItems.filter(card => card.textContent.toLowerCase().includes(q));
+    }
+
+    function renderPagination(total) {
+      paginationEl.innerHTML = '';
+      const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+      for (let i = 1; i <= pages; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        btn.className = 'px-3 py-1 rounded-full border text-sm ' + (i === currentPage ? 'bg-[#004D20] text-white' : 'bg-white text-gray-700');
+        btn.addEventListener('click', () => { currentPage = i; render(); });
+        paginationEl.appendChild(btn);
+      }
+    }
+
+    function render() {
+      const items = getFilteredItems();
+      const total = items.length;
+      totalCount.textContent = total;
+      const start = (currentPage - 1) * PER_PAGE;
+      const end = start + PER_PAGE;
+      items.forEach((card, idx) => {
+        const visible = idx >= start && idx < end;
+        card.style.display = visible ? 'block' : 'none';
+      });
+      cardItems.forEach(card => { if (!items.includes(card)) card.style.display = 'none'; });
+      showingCount.textContent = total === 0 ? 0 : Math.min(total, end) - start;
+      renderPagination(total);
+    }
+
+    pageSearch.addEventListener('input', () => { currentPage = 1; render(); });
+    searchBtn.addEventListener('click', () => { currentPage = 1; render(); });
+
+    exportBtn.addEventListener('click', () => {
+      const items = getFilteredItems();
+      const rows = items.map(card => {
+        const title = card.querySelector('p') ? card.querySelector('p').textContent.trim() : '';
+        const href = card.getAttribute('href') || '';
+        return `"${title.replace(/"/g,'""')}","${href}"`;
+      });
+      const csv = 'Title,Link\n' + rows.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'items.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>

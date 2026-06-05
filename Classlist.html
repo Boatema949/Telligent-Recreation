@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classlist | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Classlist</h1>
+    <div class="flex items-center gap-4">
+      <button class="relative text-gray-200 hover:text-white focus:outline-none p-1">
+        <i class="fa-solid fa-bell text-lg"></i>
+        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+      </button>
+      <div class="flex items-center gap-2 text-sm text-gray-200">
+        <span>Mr. Emmanuel Dwamena</span>
+        <i class="fa-solid fa-caret-down"></i>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">Classlist Overview</h2>
+          <p class="text-sm text-gray-500">View and manage class listings for departments and courses.</p>
+        </div>
+        <a href="Examination Office.html" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition">
+          <i class="fa-solid fa-house"></i>
+          Back to Home
+        </a>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mb-6">
+        <div class="rounded-2xl border border-[#D1FAE5] bg-[#ECFDF5] p-4">
+          <p class="text-sm text-[#166534]">Active Classes</p>
+          <p class="mt-2 text-3xl font-bold text-[#065F46]">24</p>
+        </div>
+        <div class="rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] p-4">
+          <p class="text-sm text-[#1D4ED8]">Students Enrolled</p>
+          <p class="mt-2 text-3xl font-bold text-[#1D4ED8]">1,120</p>
+        </div>
+        <div class="rounded-2xl border border-[#FCE7F3] bg-[#FFF1F2] p-4">
+          <p class="text-sm text-[#9D174D]">Pending Updates</p>
+          <p class="mt-2 text-3xl font-bold text-[#9D174D]">8</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
+            <tr>
+              <th class="px-4 py-3">Course</th>
+              <th class="px-4 py-3">Level</th>
+              <th class="px-4 py-3">Class Code</th>
+              <th class="px-4 py-3">Students</th>
+            </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">CSE203 - Software Engineering</td>
+              <td class="px-4 py-4">200</td>
+              <td class="px-4 py-4">CLS-203</td>
+              <td class="px-4 py-4">45</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">MTH102 - Calculus II</td>
+              <td class="px-4 py-4">100</td>
+              <td class="px-4 py-4">CLS-102</td>
+              <td class="px-4 py-4">52</td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">PHY305 - Electromagnetics</td>
+              <td class="px-4 py-4">300</td>
+              <td class="px-4 py-4">CLS-305</td>
+              <td class="px-4 py-4">31</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-black">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+</body>
+</html>

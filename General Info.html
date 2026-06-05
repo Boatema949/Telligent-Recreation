@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Info | Faculty Members</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Faculty Members</h1>
+    <span class="text-xs text-gray-200">Version 4.0</span>
+  </header>
+  <div class="bg-white border-b border-gray-200 px-4 md:px-8 py-2 flex justify-end items-center gap-4 relative">
+    <button id="notiBtn" class="text-[#004D20] p-1"><i class="fa-solid fa-bell"></i></button>
+    <div class="relative">
+      <button id="profileBtn" class="flex items-center gap-1 text-[#004D20] text-sm font-medium"><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down text-xs"></i></button>
+      <div id="profileMenu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-lg border shadow-xl z-50 py-2 text-sm">
+        <a href="My Details.html" class="block px-4 py-2 text-[#004D20] hover:bg-gray-50">Manage Account</a>
+      </div>
+    </div>
+  </div>
+  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row gap-6">
+        <div class="w-48 h-48 mx-auto md:mx-0 rounded-lg border-4 border-white shadow-md bg-gradient-to-b from-gray-400 to-gray-600 flex items-center justify-center text-white text-sm shrink-0">no photo</div>
+        <div class="flex-grow divide-y divide-gray-200 text-sm">
+          <div class="flex py-3"><span class="w-44 text-gray-500">Semester</span><span>First Semester, 2015/2016</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Lect ID</span><span class="font-bold">edwamena</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Staff ID</span><span class="text-gray-400">—</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Lecturer Name</span><span class="font-bold uppercase">Mr. Dwamena Emmanuel Darko</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Birth day</span><span>August 10</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Employment Mode</span><span>Full-Time</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Department</span><span>Dept. Of Computer Science</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Nationality</span><span>Ghanaian</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Assigned Courses</span><span class="font-bold">0</span></div>
+          <div class="flex py-3"><span class="w-44 text-gray-500">Submitted</span><span class="font-bold">0</span></div>
+        </div>
+      </div>
+      <div class="mt-6">
+        <a href="Faculty Members.html" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] text-white px-5 py-2.5 text-sm font-semibold hover:bg-[#003816] transition"><i class="fa-solid fa-house"></i> Back to Home</a>
+      </div>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
+    <p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+  <script src="faculty-shared.js"></script><script>initFacultyHeader();</script>
+</body>
+</html>

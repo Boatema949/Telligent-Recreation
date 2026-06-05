@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Portal | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Photo</h1><div class="text-sm text-gray-200">Mr. Emmanuel Dwamena</div></header>
+  <main class="max-w-6xl mx-auto px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <form id="photoForm" class="grid gap-4 md:grid-cols-[1fr_auto_auto] md:items-end mb-6">
+        <label class="text-sm font-medium">Faculty ID / Student ID<input id="personId" required class="mt-2 w-full rounded-xl border border-gray-300 bg-yellow-50 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" /></label>
+        <button class="rounded-xl bg-[#004D20] px-5 py-3 font-semibold text-white hover:bg-[#003816]">Load</button>
+        <a href="Student Administrator.html" class="rounded-xl border border-gray-300 px-5 py-3 hover:bg-gray-50">Cancel</a>
+      </form>
+      <div id="photoPanel" class="hidden grid gap-6 md:grid-cols-[160px_1fr]">
+        <div class="flex h-40 w-40 items-center justify-center rounded-xl bg-gray-100 text-gray-400 text-5xl">ID</div>
+        <div><h2 id="personName" class="text-2xl font-bold text-gray-900"></h2><p class="text-sm text-gray-500">Photo record ready for upload or ID card printing.</p><input type="file" accept="image/*" class="mt-5 block w-full rounded-xl border border-gray-300 px-4 py-3" /></div>
+      </div>
+      <p id="status" class="hidden rounded-xl bg-[#F0FDF4] p-4 text-sm text-[#166534]"></p>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>document.getElementById('photoForm').addEventListener('submit',e=>{e.preventDefault();personName.textContent=`Record ${personId.value}`;photoPanel.classList.remove('hidden');status.classList.add('hidden');});</script>
+</body>
+</html>

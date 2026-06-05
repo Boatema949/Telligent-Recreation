@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Submitted COG Requests | Faculty Members</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl font-bold uppercase">Faculty Members</h1></header>
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <h2 class="text-lg font-bold text-gray-900">Submitted COG Requests</h2>
+      <p class="text-sm text-gray-600 mt-1 mb-4 pb-4 border-b border-gray-200">Semester Details</p>
+      <div class="flex flex-wrap items-center gap-3 text-sm mb-4">
+        <label class="font-medium">Semester:</label>
+        <select id="semester" class="flex-grow max-w-md rounded-lg border border-gray-300 px-3 py-2">
+          <option>2015/2016, First</option>
+          <option>2015/2016, Second</option>
+          <option>2025/2026, First</option>
+        </select>
+        <button id="cancelBtn" class="rounded border border-gray-400 px-4 py-2 hover:bg-gray-50">Cancel</button>
+      </div>
+      <button id="loadBtn" class="rounded-lg bg-[#004D20] text-white px-6 py-2 text-sm font-semibold hover:bg-[#003816] mb-4">Load</button>
+      <div id="resultBox" class="hidden rounded-lg border-2 border-[#556B2F] bg-[#EAEAF2] p-6 text-center">No submitted COG requests found for the selected semester.</div>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    document.getElementById('loadBtn').addEventListener('click', () => document.getElementById('resultBox').classList.remove('hidden'));
+    document.getElementById('cancelBtn').addEventListener('click', () => window.location.href = 'Change Requests.html');
+  </script>
+</body>
+</html>

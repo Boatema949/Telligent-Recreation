@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Details | Faculty Members</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl font-bold uppercase">Faculty Members</h1></header>
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row gap-6 mb-6">
+        <div class="w-40 h-40 mx-auto md:mx-0 rounded-lg bg-gradient-to-b from-gray-400 to-gray-600 flex items-center justify-center text-white text-sm shrink-0">no photo</div>
+        <div class="flex-grow space-y-4 text-sm">
+          <label class="block text-[#6b2d1c]">Title<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>Dr.</option><option>Mr.</option><option>Mrs.</option><option>Prof.</option></select></label>
+          <label class="block text-[#6b2d1c]">Last Name<input type="text" value="Dwamena" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+          <label class="block text-[#6b2d1c]">First Name<input type="text" value="Emmanuel" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+          <label class="block text-[#6b2d1c]">Other Name<input type="text" value="Darko" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+          <label class="block text-[#6b2d1c]">Marital Status<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>-</option><option>Single</option><option>Married</option></select></label>
+          <label class="block text-[#6b2d1c]">Date of Birth<input type="date" value="1988-08-10" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+          <label class="block text-[#6b2d1c]">Department<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>Dept. Of Computer Science</option></select></label>
+          <label class="block text-[#6b2d1c]">Sex<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>Male</option><option>Female</option></select></label>
+          <label class="block text-[#6b2d1c]">Nationality<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>Ghana</option></select></label>
+          <label class="block text-[#6b2d1c]">Email<input type="email" value="emmanuel.darko@telligentgh.com" readonly class="mt-1 w-full rounded-lg border border-gray-300 bg-gray-100 px-3 py-2" /></label>
+          <label class="block text-[#6b2d1c]">Mobile<input type="tel" value="0000000000" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+          <label class="block text-[#6b2d1c]">Highest Qualification<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>Master of Computer Management</option></select></label>
+          <label class="block text-[#6b2d1c]">Mode of Employment<select class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2"><option>Full-Time</option><option>Part-Time</option></select></label>
+          <label class="block text-[#6b2d1c]">Passport Picture<input type="file" accept="image/*" class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2" /></label>
+        </div>
+      </div>
+      <div class="flex gap-3">
+        <button id="saveBtn" class="rounded-full bg-[#004D20] text-white px-6 py-2.5 text-sm font-semibold hover:bg-[#003816]">Save Changes</button>
+        <a href="Faculty Members.html" class="rounded-full border border-gray-300 px-6 py-2.5 text-sm font-semibold hover:bg-gray-50">Cancel</a>
+      </div>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>document.getElementById('saveBtn').addEventListener('click', () => alert('Profile details saved successfully.'));</script>
+</body>
+</html>

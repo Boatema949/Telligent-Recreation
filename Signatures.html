@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signatures | iCampus Administrator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Signatures</h1></header>
+  <main class="flex-grow max-w-5xl mx-auto w-full px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <form id="signatureForm" class="grid gap-4 md:grid-cols-2">
+        <input id="officer" required placeholder="Officer Name" class="rounded-xl border border-gray-300 px-4 py-3" />
+        <input id="role" required placeholder="Role / Office" class="rounded-xl border border-gray-300 px-4 py-3" />
+        <input id="signature" required placeholder="Signature text" class="md:col-span-2 rounded-xl border border-gray-300 px-4 py-3" />
+        <button class="w-fit rounded-full bg-[#004D20] px-6 py-3 text-sm font-semibold text-white">Save Signature</button>
+      </form>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-gray-200"><table class="min-w-full text-sm"><thead class="bg-gray-900 text-left text-white"><tr><th class="px-4 py-3">Officer</th><th class="px-4 py-3">Role</th><th class="px-4 py-3">Signature</th></tr></thead><tbody id="signatureRows"></tbody></table></div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</footer>
+  <script>
+    let signatures = JSON.parse(localStorage.getItem('adminSignatures') || '[]');
+    function render() { signatureRows.innerHTML = signatures.map(item => `<tr><td class="px-4 py-3">${item.officer}</td><td class="px-4 py-3">${item.role}</td><td class="px-4 py-3 font-serif">${item.signature}</td></tr>`).join(''); }
+    signatureForm.addEventListener('submit', event => { event.preventDefault(); signatures.unshift({ officer: officer.value, role: role.value, signature: signature.value }); localStorage.setItem('adminSignatures', JSON.stringify(signatures)); event.target.reset(); render(); });
+    render();
+  </script>
+</body>
+</html>

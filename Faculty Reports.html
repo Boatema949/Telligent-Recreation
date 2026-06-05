@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faculty Reports | Faculty Members</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl font-bold uppercase">Faculty Members</h1></header>
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-6">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+      <div class="bg-[#432c4d] text-white px-5 py-3 font-bold">Faculty iReports Generator</div>
+      <div class="p-6 flex flex-wrap items-center gap-3 text-sm">
+        <select id="semester" class="rounded-lg border border-gray-300 px-3 py-2"><option>First</option><option>Second</option></select>
+        <select id="year" class="rounded-lg border border-gray-300 px-3 py-2"><option>2023/2024</option><option>2024/2025</option><option>2025/2026</option></select>
+        <button id="setBtn" class="rounded border border-gray-400 px-4 py-2 hover:bg-gray-50">Set</button>
+        <span id="statusText" class="text-teal-800 font-medium">Semester Not Set</span>
+      </div>
+      <div id="reportActions" class="hidden px-6 pb-6 flex flex-wrap gap-3">
+        <button class="rounded-full bg-[#004D20] text-white px-5 py-2 text-sm font-semibold hover:bg-[#003816]">Generate Class Report</button>
+        <button class="rounded-full border border-gray-300 px-5 py-2 text-sm font-semibold hover:bg-gray-50">Export PDF</button>
+      </div>
+      <div class="px-6 pb-6"><a href="Faculty Members.html" class="text-sm text-[#004D20] hover:underline">Back to Home</a></div>
+    </div>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    document.getElementById('setBtn').addEventListener('click', () => {
+      const sem = document.getElementById('semester').value;
+      const year = document.getElementById('year').value;
+      document.getElementById('statusText').textContent = `${year}, ${sem} Semester Set`;
+      document.getElementById('reportActions').classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

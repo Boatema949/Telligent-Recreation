@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notice Board | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Notice Board</h1>
+    <div class="flex items-center gap-2 text-sm text-gray-200"><i class="fa-solid fa-bell"></i><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down"></i></div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="grid gap-8 lg:grid-cols-[1fr_360px]">
+        <div>
+          <h2 class="text-xl font-bold text-gray-900 mb-5">Add Notice</h2>
+          <form id="noticeForm" class="space-y-4">
+            <label class="block text-sm font-medium">Notice Title:<input id="noticeTitle" required class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" /></label>
+            <fieldset><legend class="mb-2 text-sm font-medium">Notice for:</legend><div class="flex flex-wrap gap-4 text-sm"><label><input type="radio" name="audience" value="Whole School" checked /> Whole School</label><label><input type="radio" name="audience" value="Students" /> Students</label><label><input type="radio" name="audience" value="Faculty" /> Faculty</label><label><input type="radio" name="audience" value="Staff" /> Staff</label></div></fieldset>
+            <div>
+              <p class="mb-2 text-sm font-medium">Notice content:</p>
+              <div class="rounded-t-xl border border-gray-300 bg-gray-100 p-2 flex flex-wrap gap-2 text-gray-700">
+                <button type="button" class="h-9 w-9 rounded border bg-white"><i class="fa-solid fa-code"></i></button><button type="button" class="h-9 w-9 rounded border bg-white"><i class="fa-solid fa-rotate-left"></i></button><button type="button" class="h-9 w-9 rounded border bg-white font-bold">B</button><button type="button" class="h-9 w-9 rounded border bg-white italic">I</button><button type="button" class="h-9 w-9 rounded border bg-white"><i class="fa-solid fa-link"></i></button><button type="button" class="h-9 w-9 rounded border bg-white"><i class="fa-regular fa-image"></i></button>
+              </div>
+              <textarea id="noticeContent" rows="11" required class="w-full rounded-b-xl border-x border-b border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none"></textarea>
+            </div>
+            <div class="flex gap-3"><button class="rounded-xl bg-[#0B7DE3] px-5 py-3 font-semibold text-white hover:bg-[#096ac0]">Submit Notice</button><a href="Student Affairs.html" class="rounded-xl border border-gray-300 px-5 py-3 hover:bg-gray-50">Cancel</a></div>
+          </form>
+        </div>
+        <aside>
+          <h3 class="text-xl font-bold text-gray-900 mb-5">Notices</h3>
+          <div id="noticeList" class="space-y-3"><div class="rounded-xl bg-[#5A7A55] p-4 text-sm text-white">No Notice</div></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+  <script>
+    const notices = [];
+    document.getElementById('noticeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const audience = document.querySelector('input[name="audience"]:checked').value;
+      notices.unshift({ title: noticeTitle.value.trim(), audience, content: noticeContent.value.trim() });
+      noticeList.innerHTML = notices.map((notice) => `<article class="rounded-xl border border-gray-200 p-4"><h4 class="font-semibold text-gray-900">${notice.title}</h4><p class="text-xs text-[#006838]">${notice.audience}</p><p class="mt-2 text-sm text-gray-600">${notice.content}</p></article>`).join('');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

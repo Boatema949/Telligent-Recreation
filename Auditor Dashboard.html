@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auditors Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-[#F3F4F6] text-gray-800">
+
+  <header class="bg-[#004D20] text-white px-6 py-4 shadow-md flex justify-between items-center">
+    <h1 class="text-xl font-bold uppercase">Auditors</h1>
+    <div class="text-sm font-medium flex items-center gap-2">
+      <i class="fa-solid fa-bell"></i>
+      <span>Mr. Emmanuel Dwamena</span>
+      <i class="fa-solid fa-caret-down"></i>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+      
+      <div class="mb-8">
+        <input 
+          id="iconSearch"
+          type="text" 
+          placeholder="search icons..." 
+          class="w-full px-4 py-3 border border-gray-300 rounded-lg outline-none focus:ring-1 focus:ring-blue-400 text-sm"
+        >
+      </div>
+      
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+        
+        <a href="Registered Students.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-users text-4xl text-blue-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Registered Students</span>
+        </a>
+
+        <a href="Student ledger.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-table-cells text-4xl text-blue-400 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Student Ledger</span>
+        </a>
+
+        <a href="Hostel Ledger.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-building-columns text-4xl text-yellow-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Hostel Ledger</span>
+        </a>
+
+        <a href="All payment records.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-file-lines text-4xl text-gray-600 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">All Payment Reports</span>
+        </a>
+
+        <a href="Balances report.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-scale-unbalanced text-4xl text-gray-400 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Balances Report</span>
+        </a>
+
+        <a href="Debtors report.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-ban text-4xl text-yellow-400 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Debtors Report</span>
+        </a>
+
+        <a href="Grade status.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-circle-check text-4xl text-green-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Grade Status</span>
+        </a>
+
+        <a href="Resit grades.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-regular fa-folder-open text-4xl text-teal-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Resit Grades</span>
+        </a>
+
+        <a href="Enrollment stat.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-chart-column text-4xl text-gray-600 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Enrollment Stats</span>
+        </a>
+
+        <a href="Scholarship sheet.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-fire text-4xl text-gray-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Scholarships</span>
+        </a>
+
+        <a href="reports.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-print text-4xl text-gray-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Statistics</span>
+        </a>
+
+        <a href="Lecturer stat.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-user-tie text-4xl text-gray-500 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Lecturer Stat</span>
+        </a>
+
+        <a href="SMS Portal.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-mobile-screen text-4xl text-blue-900 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">SMS Portal</span>
+        </a>
+
+        <a href="Switchboard recreation.html" class="icon-card flex flex-col items-center justify-center p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:shadow-md transition-all group">
+          <i class="fa-solid fa-network-wired text-4xl text-blue-400 mb-4 group-hover:-translate-y-1 transition-transform"></i>
+          <span class="text-xs text-center text-gray-600 font-medium">Switch Board</span>
+        </a>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-gray-400 mt-12 pb-8">
+    iCampus! Powered by Telligent (GH) Systems Ltd.
+  </footer>
+
+  <script>
+    const iconSearch = document.getElementById('iconSearch');
+    iconSearch.addEventListener('input', () => {
+      const term = iconSearch.value.toLowerCase();
+      document.querySelectorAll('.icon-card').forEach(card => {
+        const label = card.textContent.toLowerCase();
+        card.style.display = label.includes(term) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

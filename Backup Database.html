@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backup Database | iCampus Administrator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Backup Database</h1></header>
+  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-6">
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <h2 class="text-xl font-bold text-gray-900">Database Backup</h2>
+      <p class="mt-2 text-sm text-gray-500">Generate a local backup package record for the current campus data snapshot.</p>
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        <label class="text-sm font-medium">Backup Label<input id="label" value="Daily Admin Backup" class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3" /></label>
+        <label class="text-sm font-medium">Include Logs<select id="includeLogs" class="mt-2 w-full rounded-xl border border-gray-300 px-4 py-3"><option>Yes</option><option>No</option></select></label>
+      </div>
+      <button id="backupBtn" class="mt-6 rounded-full bg-[#004D20] px-6 py-3 text-sm font-semibold text-white">Create Backup</button>
+      <div id="result" class="mt-6 hidden rounded-xl bg-green-50 p-4 text-sm text-green-700"></div>
+    </section>
+  </main>
+  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</footer>
+  <script>
+    backupBtn.addEventListener('click', () => {
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+      result.textContent = `${label.value || 'Backup'} created locally as icampus-backup-${stamp}.zip.`;
+      result.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

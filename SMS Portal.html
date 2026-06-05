@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS Portal | School Of Engineering</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 flex justify-between items-center shadow-md">
+    <h1 class="text-base md:text-xl font-bold uppercase tracking-wide">School Of Engineering</h1>
+    <div class="flex items-center gap-4">
+      <button id="notificationBtn" class="relative text-gray-200 hover:text-white focus:outline-none p-1">
+        <i class="fa-solid fa-bell text-lg"></i>
+        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
+      </button>
+      <div class="relative">
+        <button id="profileBtn" class="flex items-center space-x-2 text-gray-200 hover:text-white focus:outline-none">
+          <span class="text-sm font-medium">Mr. Emmanuel Dwamena</span>
+          <i class="fa-solid fa-caret-down text-xs"></i>
+        </button>
+        <div id="profileMenu" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-lg shadow-xl border border-gray-200 text-gray-700 py-2 overflow-hidden z-50">
+          <a href="#" class="block px-4 py-2 text-sm text-[#004D20] hover:bg-gray-50">Manage Account</a>
+          <a href="#" class="block px-4 py-2 text-sm text-[#004D20] hover:bg-gray-50">Account Preferences</a>
+          <a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50">Logout</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <div class="max-w-2xl mx-auto mb-6">
+      <div class="relative flex items-center bg-white rounded-full shadow-sm border border-gray-200 overflow-hidden px-4 py-2">
+        <input id="pageSearch" type="text" placeholder="Search message logs..." class="w-full bg-transparent pr-4 text-gray-700 placeholder-gray-400 focus:outline-none" />
+        <button id="pageSearchBtn" class="bg-[#004D20] text-white rounded-full p-3 hover:bg-[#003816] transition">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+
+    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
+      <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-gray-900">SMS Portal</h2>
+          <p class="text-sm text-gray-500">Send bulk SMS notifications to students or staff groups.</p>
+        </div>
+        <div class="inline-flex items-center gap-3 rounded-full bg-[#E9F7FF] px-4 py-3 text-sm text-[#055160]">
+          <i class="fa-solid fa-message text-base"></i>
+          Live char count: <span id="charCount">0</span>
+        </div>
+      </div>
+
+      <form id="smsForm" class="grid gap-6">
+        <label class="space-y-2 text-sm text-gray-600">
+          Recipient Groups
+          <select id="recipientGroup" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
+            <option value="students">All Students</option>
+            <option value="lecturers">All Lecturers</option>
+            <option value="registered">Registered Students</option>
+            <option value="custom">Custom Numbers</option>
+          </select>
+        </label>
+        <label class="space-y-2 text-sm text-gray-600">
+          Custom Recipients (optional)
+          <input id="recipientPhones" type="text" placeholder="01150000D, 01150001D" class="w-full rounded-xl border border-gray-300 px-3 py-2 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
+        </label>
+        <label class="space-y-2 text-sm text-gray-600">
+          Message
+          <textarea id="messageText" rows="5" placeholder="Write your message here" class="w-full rounded-2xl border border-gray-300 px-3 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none"></textarea>
+        </label>
+        <button id="sendSmsBtn" type="button" class="inline-flex items-center justify-center rounded-full bg-[#004D20] px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#003816] transition w-fit">
+          <i class="fa-solid fa-paper-plane"></i>
+          Send SMS
+        </button>
+      </form>
+
+      <div id="smsFeedback" class="mt-6 hidden rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"></div>
+
+      <div class="mt-8 overflow-x-auto rounded-xl border border-gray-200">
+        <table class="min-w-full divide-y divide-gray-200 text-sm">
+          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
+            <tr>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Recipients</th>
+              <th class="px-4 py-3">Message Preview</th>
+              <th class="px-4 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="smsHistory" class="bg-white divide-y divide-gray-200">
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">2026-05-20</td>
+              <td class="px-4 py-4">Registered Students</td>
+              <td class="px-4 py-4">Your result has been published. Login to view.</td>
+              <td class="px-4 py-4"><span class="rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs">Sent</span></td>
+            </tr>
+            <tr class="hover:bg-gray-50 transition">
+              <td class="px-4 py-4">2026-05-18</td>
+              <td class="px-4 py-4">All Lecturers</td>
+              <td class="px-4 py-4">Reminder: submit marks before Friday.</td>
+              <td class="px-4 py-4"><span class="rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs">Sent</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center py-4 text-xs text-gray-400 border-t border-gray-200 bg-white">
+    <p><span class="text-black font-semibold">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
+  </footer>
+
+  <script>
+    const profileBtn = document.getElementById('profileBtn');
+    const profileMenu = document.getElementById('profileMenu');
+    const messageText = document.getElementById('messageText');
+    const charCount = document.getElementById('charCount');
+    const sendSmsBtn = document.getElementById('sendSmsBtn');
+    const smsFeedback = document.getElementById('smsFeedback');
+    const pageSearch = document.getElementById('pageSearch');
+    const smsHistory = document.getElementById('smsHistory');
+
+    profileBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      profileMenu.classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => profileMenu.classList.add('hidden'));
+
+    messageText.addEventListener('input', () => {
+      charCount.textContent = messageText.value.length;
+    });
+
+    sendSmsBtn.addEventListener('click', () => {
+      const recipients = document.getElementById('recipientGroup').value;
+      const optionalPhones = document.getElementById('recipientPhones').value.trim();
+      const message = messageText.value.trim();
+
+      if (!message) {
+        smsFeedback.textContent = 'Please enter a message before sending.';
+        smsFeedback.classList.remove('hidden');
+        return;
+      }
+
+      if (recipients === 'custom' && !optionalPhones) {
+        smsFeedback.textContent = 'Please enter custom recipient numbers when Custom Recipients is selected.';
+        smsFeedback.classList.remove('hidden');
+        return;
+      }
+
+      smsFeedback.textContent = `SMS sent to ${recipients === 'custom' ? optionalPhones : recipients.replace(/([A-Z])/g, ' $1').trim()}.`;
+      smsFeedback.classList.remove('hidden');
+      messageText.value = '';
+      charCount.textContent = '0';
+
+      const newRow = document.createElement('tr');
+      newRow.className = 'hover:bg-gray-50 transition';
+      newRow.innerHTML = `
+        <td class="px-4 py-4">${new Date().toISOString().split('T')[0]}</td>
+        <td class="px-4 py-4">${recipients === 'custom' ? optionalPhones : recipients.replace(/([A-Z])/g, ' $1').trim()}</td>
+        <td class="px-4 py-4">${message.length > 50 ? message.slice(0, 47) + '...' : message}</td>
+        <td class="px-4 py-4"><span class="rounded-full bg-emerald-100 text-emerald-700 px-3 py-1 text-xs">Sent</span></td>
+      `;
+      smsHistory.prepend(newRow);
+    });
+
+    pageSearch.addEventListener('input', () => {
+      const query = pageSearch.value.trim().toLowerCase();
+      Array.from(smsHistory.querySelectorAll('tr')).forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(query) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
