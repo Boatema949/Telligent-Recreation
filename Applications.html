@@ -3,200 +3,78 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>School Of Engineering - Academic Dean Applications</title>
+  <meta name="description" content="Telligent University College portal for applications | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Applications | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="registry" data-header-title="Applications">
 
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 flex justify-between items-center shadow-md relative z-50">
-    <h1 class="text-base md:text-xl font-bold tracking-wide uppercase">School Of Engineering</h1>
-    
-    <div class="flex items-center space-x-4 md:space-x-6 relative">
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Applications</h2>
       
-      <div class="relative inline-block">
-        <button id="notificationBtn" class="relative text-gray-200 hover:text-white transition focus:outline-none p-1 flex items-center">
-          <i class="fa-solid fa-bell text-lg md:text-xl"></i>
-          <span class="absolute top-1 right-1 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
-        </button>
-
-        <div id="notificationMenu" class="hidden absolute right-0 mt-3 w-72 md:w-80 bg-white rounded-lg shadow-xl border border-gray-200 text-gray-800 overflow-hidden z-50">
-          <div class="flex justify-between items-center px-4 py-3 border-b border-gray-200 bg-white">
-            <span class="font-bold text-gray-900 text-base">Notifications</span>
-            <a href="#" class="text-sm font-semibold text-[#1E40AF] hover:underline">See all</a>
-          </div>
-          <div class="px-4 py-6 bg-white text-gray-500 text-sm font-normal text-left">
-            No new notifications
-          </div>
-        </div>
+      <div class="flex gap-4 mb-6">
+        <select id="status-filter" class="px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <input id="application-search" type="text" placeholder="Search applications..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900">
       </div>
 
-      <div class="relative inline-block">
-        <button id="profileBtn" class="flex items-center space-x-1.5 cursor-pointer group focus:outline-none py-1">
-          <span class="text-xs md:text-sm font-medium text-gray-200 group-hover:text-white transition">Mr. Emmanuel Dwamena</span>
-          <i class="fa-solid fa-caret-down text-[10px] md:text-xs text-gray-300 group-hover:text-white transition"></i>
-        </button>
-
-        <div id="profileMenu" class="hidden absolute right-0 mt-3 w-64 bg-white rounded-md shadow-xl border border-gray-200 text-gray-700 py-1 overflow-hidden z-50">
-          <div class="px-4 py-3 border-b border-gray-100 bg-white text-left">
-            <span class="text-sm text-gray-400 font-normal">Welcome back!</span>
-          </div>
-          <div class="py-1 bg-white text-sm font-normal text-left">
-            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
-              <i class="fa-solid fa-user w-5 text-center text-lg text-[#2563EB]"></i>
-              <span>Manage Account</span>
-            </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
-              <i class="fa-solid fa-bell w-5 text-center text-lg text-[#2563EB]"></i>
-              <span>Notifications</span>
-            </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition">
-              <i class="fa-solid fa-gear w-5 text-center text-lg text-[#2563EB]"></i>
-              <span>Account Preferences</span>
-            </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-2.5 text-[#2563EB] hover:bg-gray-50 transition border-b border-gray-100">
-              <i class="fa-solid fa-headset w-5 text-center text-lg text-[#2563EB]"></i>
-              <span>Support Center</span>
-            </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-[#DC2626] hover:bg-red-50 transition font-semibold">
-              <i class="fa-solid fa-right-from-bracket w-5 text-center text-lg text-[#DC2626]"></i>
-              <span>Logout</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Application ID</th>
+            <th>Applicant Name</th>
+            <th>Programme</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="applications-table-body">
+          <tr>
+            <td>APP-001</td>
+            <td>John Doe</td>
+            <td>BSc Computer Engineering</td>
+            <td>2024-06-20</td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">Review</button></td>
+          </tr>
+          <tr>
+            <td>APP-002</td>
+            <td>Jane Smith</td>
+            <td>BSc Computer Science</td>
+            <td>2024-06-19</td>
+            <td><span class="status-badge status-approved">Approved</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 py-10">
-    
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-      
-      <div class="border-b border-gray-100 px-6 py-5 text-left">
-        <h2 class="text-xl md:text-2xl font-bold text-[#004D20] tracking-tight">
-          Academic Dean Administrative Portal
-        </h2>
-        <p class="text-xs text-gray-400 mt-1">Review operational and institutional approval systems for the School .</p>
-      </div>
-
-      <div class="divide-y divide-gray-200">
-        
-        <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50/70 transition group text-left">
-          <div class="flex items-center space-x-4">
-<div class="p-2.5 bg-gray-100 text-gray-700 rounded-lg group-hover:bg-gray-200/70 transition">
-              <i class="fa-solid fa-book-bookmark text-xl w-6 text-center text-gray-700"></i>
-            </div>
-            <div>
-              <span class="block text-base font-semibold text-gray-700 group-hover:text-[#004D20] transition">
-                Curriculum & Program Approvals
-              </span>
-              <span class="text-xs text-gray-400">Approve department-level syllabi revisions, course structuring, and degree path specifications.</span>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-gray-400 transition text-sm pr-1"></i>
-        </a>
-
-        <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50/70 transition group text-left">
-          <div class="flex items-center space-x-4">
-            <div class="p-2.5 bg-green-50 text-[#004D20] rounded-lg group-hover:bg-green-100/70 transition">
-              <i class="fa-solid fa-chalkboard-user text-xl w-6 text-center"></i>
-            </div>
-            <div>
-              <span class="block text-base font-semibold text-gray-700 group-hover:text-[#004D20] transition">
-                Faculty Load & Lecturer Assignments
-              </span>
-              <span class="text-xs text-gray-400">Monitor academic workload balance, adjunct tracking metrics, and department chair reviews.</span>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-gray-400 transition text-sm pr-1"></i>
-        </a>
-
-        <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50/70 transition group text-left">
-          <div class="flex items-center space-x-4">
-            <div class="p-2.5 bg-green-50 text-[#004D20] rounded-lg group-hover:bg-green-100/70 transition">
-              <i class="fa-solid fa-chart-line text-xl w-6 text-center"></i>
-            </div>
-            <div>
-              <span class="block text-base font-semibold text-gray-700 group-hover:text-[#004D20] transition">
-                Institutional Quality & Audit Metrics
-              </span>
-              <span class="text-xs text-gray-400">Analyze grade distributions across courses, overall department metrics, and accreditation reviews.</span>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-gray-400 transition text-sm pr-1"></i>
-        </a>
-
-        <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50/70 transition group text-left">
-          <div class="flex items-center space-x-4">
-            <div class="p-2.5 bg-green-50 text-[#004D20] rounded-lg group-hover:bg-green-100/70 transition">
-              <i class="fa-solid fa-scale-balanced text-xl w-6 text-center"></i>
-            </div>
-            <div>
-              <span class="block text-base font-semibold text-gray-700 group-hover:text-[#004D20] transition">
-                Dean's Special Appeals & Policy Variances
-              </span>
-              <span class="text-xs text-gray-400">Review credit transfers, specialized grade disputes, and conditional policy waivers.</span>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-gray-400 transition text-sm pr-1"></i>
-        </a>
-
-        <a href="#" class="flex items-center justify-between px-6 py-4 hover:bg-gray-50/70 transition group text-left">
-          <div class="flex items-center space-x-4">
-            <div class="p-2.5 bg-green-50 text-[#004D20] rounded-lg group-hover:bg-green-100/70 transition">
-              <i class="fa-solid fa-graduation-cap text-xl w-6 text-center"></i>
-            </div>
-            <div>
-              <span class="block text-base font-semibold text-gray-700 group-hover:text-[#004D20] transition">
-                Final Graduation Sign-offs
-              </span>
-              <span class="text-xs text-gray-400">Perform dean-level endorsement updates for upcoming graduating cohorts and degree distinctions.</span>
-            </div>
-          </div>
-          <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-gray-400 transition text-sm pr-1"></i>
-        </a>
-
-      </div>
+      </section>
     </div>
   </main>
 
-  <footer class="mt-12 pb-8 text-center text-xs text-gray-400 font-normal">
-    <p>iCampus! Powered by <a href="#" class="text-[#004D20] hover:underline font-medium">Telligent (GH) Systems Ltd.</a></p>
-  </footer>
+  <div id="footer-container"></div>
 
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const notificationBtn = document.getElementById('notificationBtn');
-      const notificationMenu = document.getElementById('notificationMenu');
-      const profileBtn = document.getElementById('profileBtn');
-      const profileMenu = document.getElementById('profileMenu');
-
-      // Open / Toggle Notification Dropdown
-      notificationBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        notificationMenu.classList.toggle('hidden');
-        profileMenu.classList.add('hidden');
-      });
-
-      // Open / Toggle User Profile Dropdown
-      profileBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        profileMenu.classList.toggle('hidden');
-        notificationMenu.classList.add('hidden');
-      });
-
-      // Structural global window close trigger handles
-      document.addEventListener('click', () => {
-        notificationMenu.classList.add('hidden');
-        profileMenu.classList.add('hidden');
-      });
-
-      // Halt ambient bubble events inside dropdown grids
-      notificationMenu.addEventListener('click', (e) => e.stopPropagation());
-      profileMenu.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Applications');
     });
   </script>
-
 </body>
 </html>

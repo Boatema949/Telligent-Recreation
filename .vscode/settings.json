@@ -1,0 +1,10 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        ".\\.venv\\Scripts\\python.exe": true,
+        "import": true,
+        "files": true,
+        "summary": true,
+        "if": true,
+        "f": true
+    }
+}

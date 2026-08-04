@@ -1,78 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Staff | School Of Engineering</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for staff | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Staff | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
-    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Staff</h1>
-    <div class="flex items-center gap-4">
-      <button class="relative text-gray-200 hover:text-white focus:outline-none p-1">
-        <i class="fa-solid fa-bell text-lg"></i>
-        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
-      </button>
-      <div class="flex items-center gap-2 text-sm text-gray-200">
-        <span>Mr. Emmanuel Dwamena</span>
-        <i class="fa-solid fa-caret-down"></i>
-      </div>
-    </div>
-  </header>
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-        <div>
-          <h2 class="text-2xl font-bold text-gray-900">Staff</h2>
-          <p class="text-sm text-gray-500 mt-2">View staff resources and access employee administration tools.</p>
-        </div>
-        <button class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition">Open Staff Center</button>
-      </div>
-    </div>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="icampusAdministrator" data-header-title="Staff">
 
-    <div class="mb-6">
-      <div class="relative flex items-center bg-white rounded-full shadow-sm border border-gray-200 overflow-hidden px-4 py-2">
-        <input id="pageSearch" type="text" placeholder="Search staff tools..." class="w-full bg-transparent pr-4 text-gray-700 placeholder-gray-400 focus:outline-none" />
-        <button class="bg-[#004D20] text-white rounded-full p-3 hover:bg-[#003816] transition">
-          <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
-      </div>
-    </div>
+  <div id="header-container"></div>
 
-    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"><a href="Staff Administrator.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#E0F2FE; color:#0369A1;"><i class="fa-solid fa-user-gear text-2xl"></i></div>
-        <p class="text-sm font-semibold text-gray-700">Staff Administrator</p>
-      </a>
-<a href="Faculty Members.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#ECFDF5; color:#166534;"><i class="fa-solid fa-chalkboard-user text-2xl"></i></div>
-        <p class="text-sm font-semibold text-gray-700">Faculty Members</p>
-      </a>
-<a href="Lecturers.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#D1FAE5; color:#065F46;"><i class="fa-solid fa-user-tie text-2xl"></i></div>
-        <p class="text-sm font-semibold text-gray-700">Lecturers</p>
-      </a>
-<a href="Department Head.html" class="card-item rounded-2xl border border-gray-200 p-6 text-center hover:border-[#004D20] hover:bg-[#F0FDF4] transition">
-        <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl" style="background:#F3E8FF; color:#6D28D9;"><i class="fa-solid fa-user-tie text-2xl"></i></div>
-        <p class="text-sm font-semibold text-gray-700">Department Head</p>
-      </a></div>
-    </section>
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Staff Directory</h2>
+      
+      <div class="flex gap-4 mb-6">
+        <input id="staff-search" type="text" placeholder="Search staff..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900">
+        <button class="btn-primary">Add Staff</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Staff ID</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Position</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>STF-001</td>
+            <td>Dr. John Smith</td>
+            <td>Engineering</td>
+            <td>Senior Lecturer</td>
+            <td>john.smith@telligent.edu.gh</td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+          <tr>
+            <td>STF-002</td>
+            <td>Prof. Mary Johnson</td>
+            <td>Computing</td>
+            <td>Professor</td>
+            <td>mary.johnson@telligent.edu.gh</td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+          <tr>
+            <td>STF-003</td>
+            <td>Dr. Kwame Mensah</td>
+            <td>Engineering</td>
+            <td>Lecturer</td>
+            <td>kwame.mensah@telligent.edu.gh</td>
+            <td><span class="status-badge status-inactive">On Leave</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+          <tr>
+            <td>STF-004</td>
+            <td>Jane Doe</td>
+            <td>Registry</td>
+            <td>Administrative Assistant</td>
+            <td>jane.doe@telligent.edu.gh</td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+      </section>
+    </div>
   </main>
 
-  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
-    <p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
-  </footer>
+  <div id="footer-container"></div>
 
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
   <script>
-    const pageSearch = document.getElementById('pageSearch');
-    pageSearch.addEventListener('input', () => {
-      const filter = pageSearch.value.toLowerCase();
-      document.querySelectorAll('.card-item').forEach(card => {
-        const text = card.textContent.toLowerCase();
-        card.style.display = text.includes(filter) ? 'block' : 'none';
-      });
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Staff');
     });
   </script>
 </body>

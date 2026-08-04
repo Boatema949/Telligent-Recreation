@@ -3,58 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Class Timetable | School Of Engineering</title>
+  <meta name="description" content="Telligent University College portal for timetable | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Timetable | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] text-gray-800">
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="headAcademics" data-header-title="Timetable">
 
-  <header class="bg-[#004D20] text-white px-6 py-4 shadow-md">
-    <h1 class="text-xl font-bold uppercase">School Of Engineering</h1>
-  </header>
+  <div id="header-container"></div>
 
-  <main class="max-w-4xl mx-auto px-4 py-8">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-      <div class="flex justify-between items-center mb-6 border-b pb-4">
-        <h2 class="text-lg font-bold text-gray-700 flex items-center">
-            <i class="fa-solid fa-calendar-days mr-2"></i> Class Timetable
-        </h2>
-        <span class="text-sm text-gray-500 font-medium">Thursday, June 04, 2026</span>
-      </div>
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Timetable Management</h2>
       
-      <div class="flex items-end gap-4 mb-8">
-        <div class="flex-1">
-          <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Academic Term</label>
-          <select class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none focus:ring-1 focus:ring-blue-400">
-            <option>2023/2024, Second</option>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Academic Year</label>
+          <select class="form-input">
+            <option>2025/2026</option>
+            <option>2024/2025</option>
           </select>
         </div>
-        <div class="flex gap-2">
-            <button class="bg-[#008C99] hover:bg-[#007a86] text-white px-6 py-2 rounded-lg font-semibold transition">Load TimeTable</button>
-            <button class="bg-white hover:bg-gray-100 text-gray-700 px-6 py-2 rounded-lg font-semibold border border-gray-300 transition">Cancel</button>
+        <div>
+          <label class="form-label">Semester</label>
+          <select class="form-input">
+            <option>Second Semester</option>
+            <option>First Semester</option>
+          </select>
         </div>
       </div>
 
-      <h3 class="text-blue-700 font-bold mb-4">14-15/01 Time Table</h3>
-      
-      <div class="bg-gray-50 border border-gray-300 p-8 rounded-lg text-center text-gray-500 italic mb-6">
-        No record found
+      <div class="flex gap-4 mb-6">
+        <button class="btn-primary">Generate Timetable</button>
+        <button class="btn-secondary">Print</button>
       </div>
 
-      <div class="flex items-center justify-between">
-        <label class="flex items-center space-x-2 text-sm text-gray-700">
-            <input type="checkbox" class="w-4 h-4">
-            <span>Final Time table?</span>
-        </label>
-        <button class="bg-[#007bff] hover:bg-[#0069d9] text-white px-6 py-2 rounded-lg font-semibold transition">
-            Print Class Timetable
-        </button>
+      <div class="overflow-x-auto">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>8:00 - 10:00</td>
+              <td>CENG 201</td>
+              <td>CENG 202</td>
+              <td>CENG 201</td>
+              <td>CENG 202</td>
+              <td>-</td>
+            </tr>
+            <tr>
+              <td>10:00 - 12:00</td>
+              <td>-</td>
+              <td>CENG 301</td>
+              <td>-</td>
+              <td>CENG 301</td>
+              <td>CENG 201</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
+    </div>
+      </section>
     </div>
   </main>
 
-  <footer class="text-center text-xs text-gray-400 mt-12 pb-8">
-    iCampus! Powered by Telligent (GH) Systems Ltd.
-  </footer>
+  <div id="footer-container"></div>
 
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Timetable');
+    });
+  </script>
 </body>
 </html>

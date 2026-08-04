@@ -1,89 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Users | iCampus Administrator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for users | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Users | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Users</h1><span class="text-sm text-gray-200">Mr. Emmanuel Dwamena</span></header>
-  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6 space-y-6">
-    <section class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-      <div class="bg-[#004D20] px-6 py-3 text-center text-sm font-bold text-white">Create a New User Account</div>
-      <form id="userForm" class="grid gap-4 p-6 md:grid-cols-2">
-        <input id="userName" required placeholder="User Name" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <input id="fullName" required placeholder="Full Name" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <input id="password" type="password" required placeholder="Password" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <input id="confirmPassword" type="password" required placeholder="Confirm Password" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <input id="email" type="email" required placeholder="E-mail" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <input id="phone" placeholder="Phone Number" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <select id="profile" class="rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]"><option>Academic Dean</option><option>iCampus Administrator</option><option>Finance Office</option><option>Faculty Members</option><option>Student</option></select>
-        <div class="flex gap-3"><button class="rounded-full bg-[#004D20] px-6 py-3 text-sm font-semibold text-white hover:bg-[#003816]">Create User</button><button type="reset" class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700">Cancel</button></div>
-      </form>
-      <p id="formFeedback" class="hidden mx-6 mb-6 rounded-xl p-3 text-sm"></p>
-    </section>
-    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-      <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between mb-5">
-        <input id="searchInput" placeholder="Enter faculty ID, student ID, name or email to search" class="w-full md:max-w-md rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <button id="exportUsers" class="rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white"><i class="fa-solid fa-file-csv mr-2"></i>Export Users</button>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="icampusAdministrator" data-header-title="Users">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">User Management</h2>
+      
+      <div class="flex gap-4 mb-6">
+        <input id="user-search" type="text" placeholder="Search users..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-slate-900">
+        <button class="btn-primary">Add User</button>
       </div>
-      <div class="overflow-x-auto rounded-xl border border-gray-200">
-        <table class="min-w-full text-sm">
-          <thead class="bg-gray-900 text-left text-xs uppercase text-white"><tr><th class="px-4 py-3">Sr. No</th><th class="px-4 py-3">User ID</th><th class="px-4 py-3">Name</th><th class="px-4 py-3">Email</th><th class="px-4 py-3">Profile</th><th class="px-4 py-3">Last Login</th><th class="px-4 py-3">Action</th></tr></thead>
-          <tbody id="userRows" class="divide-y divide-gray-200"></tbody>
-        </table>
-      </div>
-      <div class="mt-4 rounded-lg bg-green-100 px-4 py-2 text-sm text-green-900">Total User Count: <span id="userCount">0</span></div>
-    </section>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ADM-001</td>
+            <td>John Doe</td>
+            <td>john.doe@telligent.edu.gh</td>
+            <td>Administrator</td>
+            <td>IT Services</td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">Edit</button></td>
+          </tr>
+          <tr>
+            <td>LEC-001</td>
+            <td>Dr. Smith</td>
+            <td>smith@telligent.edu.gh</td>
+            <td>Lecturer</td>
+            <td>Engineering</td>
+            <td><span class="status-badge status-active">Active</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">Edit</button></td>
+          </tr>
+          <tr>
+            <td>STF-001</td>
+            <td>Jane Smith</td>
+            <td>jane@telligent.edu.gh</td>
+            <td>Staff</td>
+            <td>Registry</td>
+            <td><span class="status-badge status-inactive">Inactive</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">Edit</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
   </main>
-  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</footer>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
   <script>
-    const defaultUsers = [
-      { id: 'edwamena', name: 'Mr. Emmanuel Dwamena', email: 'luv84unity@gmail.com', profile: 'Academic Dean', last: '05-Jun-2026' },
-      { id: 'SHATSU', name: 'Hatsu Sylvester', email: 'shatsu@apoly.edu.gh', profile: 'iCampus Administrator', last: '07-Nov-2023' },
-      { id: '01120960D', name: 'DALMEIDA ISHMAEL', email: '01120960D', profile: 'Student', last: '27-Apr-2022' },
-      { id: '01159672D', name: 'BAFFOUR SAMUEL AWUAH', email: '01159672D@apoly.edu.gh', profile: 'Student', last: '09-Apr-2025' }
-    ];
-    let users = JSON.parse(localStorage.getItem('adminUsers') || 'null') || defaultUsers;
-    const rows = document.getElementById('userRows');
-    function saveUsers() { localStorage.setItem('adminUsers', JSON.stringify(users)); }
-    function renderUsers() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
-      const visible = users.filter(user => Object.values(user).join(' ').toLowerCase().includes(query));
-      rows.innerHTML = visible.map((user, index) => `<tr class="${index % 2 ? 'bg-gray-50' : 'bg-white'}"><td class="px-4 py-3">${index + 1}</td><td class="px-4 py-3">${user.id}</td><td class="px-4 py-3">${user.name}</td><td class="px-4 py-3">${user.email}</td><td class="px-4 py-3">${user.profile}</td><td class="px-4 py-3">${user.last}</td><td class="px-4 py-3"><button data-id="${user.id}" class="detail text-[#004D20] hover:underline">Detail</button></td></tr>`).join('');
-      document.getElementById('userCount').textContent = visible.length.toFixed(2);
-    }
-    document.getElementById('userForm').addEventListener('submit', event => {
-      event.preventDefault();
-      const feedback = document.getElementById('formFeedback');
-      if (password.value !== confirmPassword.value) {
-        feedback.className = 'mx-6 mb-6 rounded-xl bg-red-50 p-3 text-sm text-red-700';
-        feedback.textContent = 'Passwords do not match.';
-        return;
-      }
-      users.unshift({ id: userName.value.trim(), name: fullName.value.trim(), email: email.value.trim(), profile: profile.value, last: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-') });
-      saveUsers();
-      event.target.reset();
-      feedback.className = 'mx-6 mb-6 rounded-xl bg-green-50 p-3 text-sm text-green-700';
-      feedback.textContent = 'User account created locally.';
-      renderUsers();
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Users');
     });
-    document.getElementById('searchInput').addEventListener('input', renderUsers);
-    rows.addEventListener('click', event => {
-      if (event.target.classList.contains('detail')) {
-        const user = users.find(item => item.id === event.target.dataset.id);
-        alert(`${user.name}\n${user.email}\n${user.profile}`);
-      }
-    });
-    document.getElementById('exportUsers').addEventListener('click', () => {
-      const csv = 'User ID,Name,Email,Profile,Last Login\n' + users.map(user => `"${user.id}","${user.name}","${user.email}","${user.profile}","${user.last}"`).join('\n');
-      const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-      const link = document.createElement('a');
-      link.href = url; link.download = 'admin-users.csv'; link.click(); URL.revokeObjectURL(url);
-    });
-    renderUsers();
   </script>
 </body>
 </html>

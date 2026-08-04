@@ -1,0 +1,14 @@
+{
+  "welcomeMessage": "Welcome to your switchboard",
+  "quickStats": [
+    { "label": "Active Students", "value": "1,968" },
+    { "label": "Pending Requests", "value": "24" },
+    { "label": "Courses", "value": "312" },
+    { "label": "Notifications", "value": "3" }
+  ],
+  "recentActivity": [
+    { "title": "New admission application submitted", "time": "5 minutes ago" },
+    { "title": "Exam seating updated", "time": "1 hour ago" },
+    { "title": "Fee payment report generated", "time": "Yesterday" }
+  ]
+}

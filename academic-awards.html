@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for academic awards | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Academic Awards | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="academicDean" data-header-title="Academic Awards">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Academic Awards</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Academic Year</label>
+          <select class="form-input">
+            <option>2025/2026</option>
+            <option>2024/2025</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Award Type</label>
+          <select class="form-input">
+            <option>All Awards</option>
+            <option>Dean's List</option>
+            <option>Valedictorian</option>
+            <option>Best Student</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary mb-6">Generate Awards</button>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Programme</th>
+            <th>CGPA</th>
+            <th>Award</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01134567D</td>
+            <td>Akua Amoah</td>
+            <td>BSc Computer Science</td>
+            <td>3.92</td>
+            <td><span class="status-badge status-active">Dean's List</span></td>
+          </tr>
+          <tr>
+            <td>01145678D</td>
+            <td>Kofi Boateng</td>
+            <td>BSc Information Technology</td>
+            <td>3.85</td>
+            <td><span class="status-badge status-active">Dean's List</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Academic Awards');
+    });
+  </script>
+</body>
+</html>

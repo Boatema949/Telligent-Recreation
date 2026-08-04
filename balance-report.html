@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for balance report | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Balance Report | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="default" data-header-title="Balance Report">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Balance Report</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Programme</label>
+          <select class="form-input">
+            <option>All Programmes</option>
+            <option>BSc Computer Engineering</option>
+            <option>BSc Electrical Engineering</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Level</label>
+          <select class="form-input">
+            <option>All Levels</option>
+            <option>100</option>
+            <option>200</option>
+            <option>300</option>
+            <option>400</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex gap-4 mb-6">
+        <button class="btn-primary">Generate Report</button>
+        <button class="btn-secondary" data-export-table="balance-table">Export CSV</button>
+      </div>
+
+      <table id="balance-table" class="data-table">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Programme</th>
+            <th>Level</th>
+            <th>Balance</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>01120960D</td>
+            <td>Dalmeida Ishmael</td>
+            <td>BSc Computer Engineering</td>
+            <td>300</td>
+            <td>GHS 1,250.00</td>
+            <td><span class="status-badge status-owing">Owing</span></td>
+          </tr>
+          <tr>
+            <td>01159672D</td>
+            <td>Baffour Samuel</td>
+            <td>BSc Electrical Engineering</td>
+            <td>200</td>
+            <td>GHS 450.00</td>
+            <td><span class="status-badge status-pending">Part Paid</span></td>
+          </tr>
+          <tr>
+            <td>01134567D</td>
+            <td>Akua Amoah</td>
+            <td>BSc Computer Science</td>
+            <td>100</td>
+            <td>GHS 0.00</td>
+            <td><span class="status-badge status-paid">Paid</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Balance Report');
+      
+      document.querySelectorAll('[data-export-table]').forEach(button => {
+        button.addEventListener('click', () => {
+          App.exportTable(button.dataset.exportTable, 'balance-report.csv');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

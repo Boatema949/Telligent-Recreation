@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for switchboard | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Switchboard | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans min-h-screen flex flex-col antialiased" data-page-context="switchboard" data-header-title="Switchboard">
+
+  <!-- Header Container -->
+  <div id="header-container"></div>
+
+  <!-- Main Content -->
+  <div class="w-full max-w-7xl mx-auto px-4 lg:px-6 pt-6">
+    
+    <!-- Search Bar -->
+    <div class="w-full max-w-xl mx-auto mb-6 md:mb-8">
+      <div class="relative flex items-center bg-white rounded-full shadow-sm border border-slate-200 overflow-hidden pl-5 pr-1.5 py-1">
+        <input 
+          id="dashboard-search"
+          type="text" 
+          placeholder="Search modules..." 
+          class="w-full bg-transparent pr-4 text-slate-700 placeholder-slate-400 focus:outline-none text-sm md:text-base"
+        >
+        <button class="bg-slate-900 text-white rounded-full hover:bg-slate-800 transition flex items-center justify-center w-9 h-9 md:w-11 md:h-11 shrink-0" aria-label="Search modules">
+          <i class="fa-solid fa-magnifying-glass text-xs md:text-sm"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Dashboard Summary -->
+    <div id="dashboard-summary" class="mb-6 grid gap-4 xl:grid-cols-[1.8fr_1fr]">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p id="dashboard-welcome" class="text-sm text-slate-600 font-semibold uppercase tracking-wide">Welcome back</p>
+        <h2 id="dashboard-message" class="mt-3 text-2xl font-bold text-slate-900">Your switchboard is ready.</h2>
+        <p id="dashboard-activity" class="mt-4 text-sm text-slate-600">Use the search box above or navigate to a service area to continue.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wide text-slate-500">Active Students</p>
+          <p id="stat-active-students" class="mt-3 text-3xl font-bold text-slate-900">-</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wide text-slate-500">Pending Requests</p>
+          <p id="stat-pending-requests" class="mt-3 text-3xl font-bold text-slate-900">-</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wide text-slate-500">Courses</p>
+          <p id="stat-courses" class="mt-3 text-3xl font-bold text-slate-900">-</p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <p class="text-xs uppercase tracking-wide text-slate-500">Notifications</p>
+          <p id="stat-notifications" class="mt-3 text-3xl font-bold text-slate-900">-</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col lg:flex-row flex-grow w-full max-w-7xl mx-auto p-4 lg:p-6 gap-6">
+    
+    <!-- Sidebar Container -->
+    <aside id="sidebar-container" class="w-full lg:w-64 flex-shrink-0"></aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow bg-white rounded-xl border border-slate-200 p-4 lg:p-6 shadow-sm min-h-[75vh] flex flex-col space-y-6">
+      
+      <!-- Empty Search State -->
+      <div id="empty-search-state" class="hidden text-center py-12 text-slate-400">
+        <i class="fa-solid fa-folder-open text-4xl mb-3 block"></i>
+        <span class="text-sm font-medium">Nothing matches your search criteria.</span>
+      </div>
+
+      <!-- Academic Administration Section -->
+      <section id="academic" class="category-block border border-slate-200 rounded-lg p-4 bg-slate-50/50 scroll-mt-24">
+        <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 border-b pb-2 border-slate-200">Academic Administration & Leadership</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4" id="academic-modules">
+          <!-- Modules will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Examinations & Records Section -->
+      <section id="exams" class="category-block border border-slate-200 rounded-lg p-4 bg-slate-50/50 scroll-mt-24">
+        <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 border-b pb-2 border-slate-200">Examinations & Records</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4" id="exams-modules">
+          <!-- Modules will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Student Services Section -->
+      <section id="student" class="category-block border border-slate-200 rounded-lg p-4 bg-slate-50/50 scroll-mt-24">
+        <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 border-b pb-2 border-slate-200">Student Services & Operations</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4" id="student-modules">
+          <!-- Modules will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- Finance & Quality Section -->
+      <section id="finance" class="category-block border border-slate-200 rounded-lg p-4 bg-slate-50/50 scroll-mt-24">
+        <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 border-b pb-2 border-slate-200">Finance, Compliance & Quality</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4" id="finance-modules">
+          <!-- Modules will be populated by JavaScript -->
+        </div>
+      </section>
+
+      <!-- IT & Administration Section -->
+      <section id="it" class="category-block border border-slate-200 rounded-lg p-4 bg-slate-50/50 scroll-mt-24">
+        <h2 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 border-b pb-2 border-slate-200">IT & System Administration</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4" id="it-modules">
+          <!-- Modules will be populated by JavaScript -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer Container -->
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Load components
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Switchboard');
+
+      // Populate dashboard statistics
+      if (MockData.dashboardStats) {
+        document.getElementById('stat-active-students').textContent = MockData.dashboardStats.activeStudents;
+        document.getElementById('stat-pending-requests').textContent = MockData.dashboardStats.pendingRequests;
+        document.getElementById('stat-courses').textContent = MockData.dashboardStats.courses;
+        document.getElementById('stat-notifications').textContent = MockData.dashboardStats.notifications;
+      }
+
+      // Populate module categories
+      const renderModuleCard = (module) => `
+        <a href="${module.href}" class="card-item flex flex-col items-center p-3 bg-white border border-slate-200 rounded text-center shadow-sm hover:bg-slate-50 hover:border-slate-400 transition-all cursor-pointer" data-title="${module.name}">
+          <i class="fa-solid ${module.icon} text-3xl text-slate-500 mb-2"></i>
+          <span class="text-xs font-medium text-slate-700">${module.name}</span>
+        </a>
+      `;
+
+      // Academic modules
+      const academicContainer = document.getElementById('academic-modules');
+      if (academicContainer && MockData.moduleCategories.academic) {
+        academicContainer.innerHTML = MockData.moduleCategories.academic.modules.map(renderModuleCard).join('');
+      }
+
+      // Exams modules
+      const examsContainer = document.getElementById('exams-modules');
+      if (examsContainer && MockData.moduleCategories.exams) {
+        examsContainer.innerHTML = MockData.moduleCategories.exams.modules.map(renderModuleCard).join('');
+      }
+
+      // Student modules
+      const studentContainer = document.getElementById('student-modules');
+      if (studentContainer && MockData.moduleCategories.student) {
+        studentContainer.innerHTML = MockData.moduleCategories.student.modules.map(renderModuleCard).join('');
+      }
+
+      // Finance modules
+      const financeContainer = document.getElementById('finance-modules');
+      if (financeContainer && MockData.moduleCategories.finance) {
+        financeContainer.innerHTML = MockData.moduleCategories.finance.modules.map(renderModuleCard).join('');
+      }
+
+      // IT modules
+      const itContainer = document.getElementById('it-modules');
+      if (itContainer && MockData.moduleCategories.it) {
+        itContainer.innerHTML = MockData.moduleCategories.it.modules.map(renderModuleCard).join('');
+      }
+
+      // Setup search functionality
+      App.setupSearch('dashboard-search', '.card-item', 'empty-search-state');
+    });
+  </script>
+</body>
+</html>

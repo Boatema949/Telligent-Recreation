@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for debtors report | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Debtors Report | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="financeOffice" data-header-title="Debtors Report">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Debtors Report</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Programme</label>
+          <select class="form-input">
+            <option>All Programmes</option>
+            <option>BSc Computer Engineering</option>
+            <option>BSc Electrical Engineering</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Minimum Balance (GHS)</label>
+          <input type="number" value="1" class="form-input">
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <button id="load-debtors-btn" class="btn-primary">Load Report</button>
+        <button class="btn-secondary" data-export-table="debtors-table">Export CSV</button>
+      </div>
+
+      <table id="debtors-table" class="data-table mt-6">
+        <thead>
+          <tr>
+            <th>Student ID</th>
+            <th>Name</th>
+            <th>Programme</th>
+            <th>Balance</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="debtors-table-body">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Debtors Report');
+      
+      const tableBody = document.getElementById('debtors-table-body');
+      const debtors = MockData.students.filter(s => s.balance > 0);
+      tableBody.innerHTML = debtors.map(s => `
+        <tr>
+          <td>${s.id}</td>
+          <td>${s.name}</td>
+          <td>${s.programme}</td>
+          <td>GHS ${s.balance.toFixed(2)}</td>
+          <td><span class="status-badge ${s.status === 'Owing' ? 'status-owing' : 'status-pending'}">${s.status}</span></td>
+        </tr>
+      `).join('');
+      
+      document.querySelectorAll('[data-export-table]').forEach(button => {
+        button.addEventListener('click', () => {
+          App.exportTable(button.dataset.exportTable, 'debtors-report.csv');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

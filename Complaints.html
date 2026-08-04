@@ -1,59 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Complaints | School Of Engineering</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for complaints | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Complaints | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
-    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Complaints</h1>
-    <div class="flex items-center gap-2 text-sm text-gray-200"><i class="fa-solid fa-bell"></i><span>Mr. Emmanuel Dwamena</span><i class="fa-solid fa-caret-down"></i></div>
-  </header>
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-        <div><h2 class="text-2xl font-bold text-gray-900">Complaints/Suggestions Queue</h2><p class="text-sm text-gray-500 mt-2">Review student complaints, mark them treated and remove closed items.</p></div>
-        <a href="Student Affairs.html" class="rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816]"><i class="fa-solid fa-arrow-left mr-2"></i>Student Affairs</a>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="studentAffairs" data-header-title="Complaints">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Complaint Management</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Status</label>
+          <select class="form-input">
+            <option>All Status</option>
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Category</label>
+          <select class="form-input">
+            <option>All Categories</option>
+            <option>Hostel</option>
+            <option>Academic</option>
+            <title>Facilities</title>
+          </select>
+        </div>
       </div>
-      <div class="flex flex-col md:flex-row gap-3 mb-5">
-        <input id="complaintSearch" placeholder="Search by ID, message or date..." class="w-full rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
-        <select id="treatedFilter" class="rounded-xl border border-gray-300 px-4 py-3"><option value="all">All</option><option value="open">Open</option><option value="treated">Treated</option></select>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="min-w-full border border-gray-200 text-sm">
-          <thead class="bg-gray-800 text-white"><tr><th class="px-4 py-3 text-left">#</th><th class="px-4 py-3 text-left">Student ID</th><th class="px-4 py-3 text-left">Complaint</th><th class="px-4 py-3 text-left">Date</th><th class="px-4 py-3 text-left">Treated</th><th class="px-4 py-3 text-left">Detail</th><th class="px-4 py-3 text-left">Remove</th></tr></thead>
-          <tbody id="complaintRows"></tbody>
-        </table>
-      </div>
-    </section>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Complaint ID</th>
+            <th>Student</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CMP-001</td>
+            <td>01120960D</td>
+            <td>Hostel</td>
+            <td>Water supply issue in room 101</td>
+            <td>2024-06-20</td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+          <tr>
+            <td>CMP-002</td>
+            <td>01159672D</td>
+            <td>Academic</td>
+            <td>Missing grade in CENG 201</td>
+            <td>2024-06-19</td>
+            <td><span class="status-badge status-active">Resolved</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+          <tr>
+            <td>CMP-003</td>
+            <td>01134567D</td>
+            <td>Facilities</td>
+            <td>Air conditioning not working in lecture hall</td>
+            <td>2024-06-18</td>
+            <td><span class="status-badge status-active">In Progress</span></td>
+            <td><button class="text-slate-600 hover:text-slate-900">View</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
   </main>
-  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
   <script>
-    let complaints = [
-      ['01149347D', 'I wanted to check my course registration status.', '07/16/2016', false],
-      ['01142950D', 'I have not been able to view my results.', '07/16/2016', false],
-      ['01138477D', 'Please update my date of birth.', '07/18/2016', false],
-      ['01140590D', 'Dear sir/Madam please assist with my hostel issue.', '07/19/2016', true],
-      ['01135586D', 'I get no information after payment confirmation.', '07/20/2016', false]
-    ];
-    const rows = document.getElementById('complaintRows');
-    function render() {
-      const term = complaintSearch.value.toLowerCase();
-      const mode = treatedFilter.value;
-      const visible = complaints.filter((row) => row.join(' ').toLowerCase().includes(term) && (mode === 'all' || (mode === 'treated') === row[3]));
-      rows.innerHTML = visible.map((row, idx) => `<tr class="${idx % 2 ? 'bg-gray-100' : 'bg-white'}"><td class="px-4 py-3">${idx + 1}</td><td class="px-4 py-3">${row[0]}</td><td class="px-4 py-3">${row[1]}</td><td class="px-4 py-3">${row[2]}</td><td class="px-4 py-3"><input data-id="${row[0]}" class="treated" type="checkbox" ${row[3] ? 'checked' : ''}></td><td class="px-4 py-3"><button class="text-[#006838] font-semibold">Detail</button></td><td class="px-4 py-3"><button data-id="${row[0]}" class="remove text-red-600 font-semibold">Remove</button></td></tr>`).join('');
-    }
-    complaintSearch.addEventListener('input', render);
-    treatedFilter.addEventListener('change', render);
-    rows.addEventListener('click', (e) => {
-      if (e.target.matches('.remove')) complaints = complaints.filter((row) => row[0] !== e.target.dataset.id);
-      if (e.target.matches('.treated')) complaints = complaints.map((row) => row[0] === e.target.dataset.id ? [row[0], row[1], row[2], e.target.checked] : row);
-      render();
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Complaints');
     });
-    render();
   </script>
 </body>
 </html>

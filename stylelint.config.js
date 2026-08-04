@@ -1,0 +1,10 @@
+module.exports = {
+  customSyntax: 'postcss-html',
+  rules: {
+    'block-no-empty': true,
+    'color-no-invalid-hex': true,
+    'declaration-block-no-duplicate-properties': true,
+    'no-duplicate-selectors': true,
+    'no-invalid-double-slash-comments': true
+  }
+};

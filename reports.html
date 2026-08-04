@@ -3,30 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iCampus Administrator Reports</title>
+  <meta name="description" content="Telligent University College portal for reports | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Reports | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] text-gray-800">
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="default" data-header-title="Reports">
 
-  <header class="bg-[#004D20] text-white px-6 py-4 shadow-md">
-    <h1 class="text-xl font-bold uppercase">iCampus Administrator Reports</h1>
-  </header>
+  <div id="header-container"></div>
 
-  <main class="max-w-4xl mx-auto px-4 py-8">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-      <div class="bg-[#4A374A] text-white px-4 py-2 font-bold text-sm">iCampus Administrator Reports</div>
-      <div class="p-6 space-y-2 text-sm">
-        <a class="block text-[#004D20] hover:underline" href="Settings.html">LockedOut Users</a>
-        <a class="block text-[#004D20] hover:underline" href="Users.html">Suspended Users</a>
-        <a class="block text-[#004D20] hover:underline" href="Users.html">Not Very Active Users</a>
-        <a class="block text-[#004D20] hover:underline" href="Users.html">Not Active Student Users</a>
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Reports</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-users text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Student Report</h3>
+          <p class="text-sm text-slate-500">Generate student reports</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-graduation-cap text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Academic Report</h3>
+          <p class="text-sm text-slate-500">Generate academic reports</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-money-check-dollar text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Financial Report</h3>
+          <p class="text-sm text-slate-500">Generate financial reports</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-file-signature text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Exam Report</h3>
+          <p class="text-sm text-slate-500">Generate exam reports</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-chart-line text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Statistical Report</h3>
+          <p class="text-sm text-slate-500">Generate statistical reports</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-clock text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Attendance Report</h3>
+          <p class="text-sm text-slate-500">Generate attendance reports</p>
+        </div>
       </div>
+    </div>
+      </section>
     </div>
   </main>
 
-  <footer class="text-center text-xs text-gray-400 mt-12 pb-8">
-    iCampus! Powered by Telligent (GH) Systems Ltd.
-  </footer>
+  <div id="footer-container"></div>
 
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Reports');
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for backup database | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Backup Database | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="icampusAdministrator" data-header-title="Backup Database">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Database Backup</h2>
+      
+      <div class="border border-slate-200 rounded-lg p-4 mb-6">
+        <h3 class="font-bold text-slate-800 mb-3">Create Backup</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label class="form-label">Backup Name</label>
+            <input type="text" placeholder="Enter backup name" class="form-input">
+          </div>
+          <div>
+            <label class="form-label">Backup Type</label>
+            <select class="form-input">
+              <option>Full Backup</option>
+              <option>Partial Backup</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary">Create Backup</button>
+      </div>
+
+      <div class="border border-slate-200 rounded-lg p-4">
+        <h3 class="font-bold text-slate-800 mb-3">Backup History</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Backup Name</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Size</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>backup_2024_06_24</td>
+              <td>2024-06-24 10:00:00</td>
+              <td>Full</td>
+              <td>125 MB</td>
+              <td><span class="status-badge status-active">Complete</span></td>
+              <td><button class="text-slate-600 hover:text-slate-900">Restore</button></td>
+            </tr>
+            <tr>
+              <td>backup_2024_06_23</td>
+              <td>2024-06-23 10:00:00</td>
+              <td>Full</td>
+              <td>124 MB</td>
+              <td><span class="status-badge status-active">Complete</span></td>
+              <td><button class="text-slate-600 hover:text-slate-900">Restore</button></td>
+            </tr>
+            <tr>
+              <td>backup_2024_06_22</td>
+              <td>2024-06-22 10:00:00</td>
+              <td>Partial</td>
+              <td>45 MB</td>
+              <td><span class="status-badge status-active">Complete</span></td>
+              <td><button class="text-slate-600 hover:text-slate-900">Restore</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Backup Database');
+    });
+  </script>
+</body>
+</html>

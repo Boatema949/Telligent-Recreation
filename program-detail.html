@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for program detail | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Program Detail | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="headAcademics" data-header-title="Program Detail">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Program Details</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Programme</label>
+          <select class="form-input">
+            <option>BSc Computer Engineering</option>
+            <option>BSc Electrical Engineering</option>
+            <option>BSc Computer Science</option>
+            <option>BSc Information Technology</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Department</label>
+          <input type="text" value="Engineering" class="form-input" disabled>
+        </div>
+      </div>
+
+      <button class="btn-primary mb-6">View Details</button>
+
+      <div class="border border-slate-200 rounded-lg p-4">
+        <h3 class="font-bold text-slate-800 mb-3">Programme Information</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div><span class="font-medium">Code:</span> BSC-CENG</div>
+          <div><span class="font-medium">Duration:</span> 4 Years</div>
+          <div><span class="font-medium">Credits Required:</span> 120</div>
+          <div><span class="font-medium">Status:</span> Active</div>
+        </div>
+      </div>
+    </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Program Detail');
+    });
+  </script>
+</body>
+</html>

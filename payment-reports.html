@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for payment reports | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Payment Reports | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="financeOffice" data-header-title="Payment Reports">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Payment Reports</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Start Date</label>
+          <input type="date" class="form-input">
+        </div>
+        <div>
+          <label class="form-label">End Date</label>
+          <input type="date" class="form-input">
+        </div>
+      </div>
+
+      <div class="flex gap-4 mb-6">
+        <button class="btn-primary">Generate Report</button>
+        <button class="btn-secondary" data-export-table="payment-report-table">Export CSV</button>
+      </div>
+
+      <table id="payment-report-table" class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Receipt No</th>
+            <th>Student</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2024-06-20</td>
+            <td>REC-001</td>
+            <td>Akua Amoah</td>
+            <td>GHS 800.00</td>
+            <td>Cash</td>
+            <td><span class="status-badge status-paid">Posted</span></td>
+          </tr>
+          <tr>
+            <td>2024-06-19</td>
+            <td>REC-002</td>
+            <td>Kofi Boateng</td>
+            <td>GHS 500.00</td>
+            <td>Bank Transfer</td>
+            <td><span class="status-badge status-pending">Pending</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Payment Reports');
+      
+      document.querySelectorAll('[data-export-table]').forEach(button => {
+        button.addEventListener('click', () => {
+          App.exportTable(button.dataset.exportTable, 'payment-report.csv');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "01149347D",
+    "name": "Ama Mensah",
+    "program": "Computer Engineering",
+    "department": "Engineering",
+    "campus": "Main Campus",
+    "degree": "BSc Engineering",
+    "status": "Active",
+    "sex": "Female",
+    "phone": "+233201234567",
+    "email": "ama.mensah@example.edu"
+  },
+  {
+    "id": "01142950D",
+    "name": "Kwesi Boateng",
+    "program": "Electrical Engineering",
+    "department": "Engineering",
+    "campus": "Main Campus",
+    "degree": "BSc Engineering",
+    "status": "Active",
+    "sex": "Male",
+    "phone": "+233201987654",
+    "email": "kwesi.boateng@example.edu"
+  },
+  {
+    "id": "01138477D",
+    "name": "Nadia Ali",
+    "program": "Biomedical Engineering",
+    "department": "Biomedical Engineering",
+    "campus": "Main Campus",
+    "degree": "BSc Engineering",
+    "status": "Active",
+    "sex": "Female",
+    "phone": "+233205555123",
+    "email": "nadia.ali@example.edu"
+  },
+  {
+    "id": "01151230D",
+    "name": "Samuel Owusu",
+    "program": "Civil Engineering",
+    "department": "Engineering",
+    "campus": "Main Campus",
+    "degree": "Diploma in Engineering",
+    "status": "Inactive",
+    "sex": "Male",
+    "phone": "+233205444321",
+    "email": "samuel.owusu@example.edu"
+  },
+  {
+    "id": "01167232D",
+    "name": "Esi Kwarteng",
+    "program": "Mechanical Engineering",
+    "department": "Engineering",
+    "campus": "City Campus",
+    "degree": "BSc Engineering",
+    "status": "Active",
+    "sex": "Female",
+    "phone": "+233205333210",
+    "email": "esi.kwarteng@example.edu"
+  }
+]

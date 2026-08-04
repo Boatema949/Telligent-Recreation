@@ -1,38 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Messages | iCampus Administrator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for messages | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Messages | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Messages</h1></header>
-  <main class="flex-grow max-w-7xl mx-auto w-full px-4 py-6">
-    <section class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-      <div class="flex flex-col md:flex-row gap-3 md:items-center md:justify-between mb-5">
-        <input id="search" placeholder="Search messages..." class="w-full md:max-w-md rounded-xl border border-gray-300 px-4 py-3 outline-none focus:border-[#004D20]" />
-        <button id="markRead" class="rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white">Mark Selected Read</button>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="icampusAdministrator" data-header-title="Messages">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Message Management</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Recipient Type</label>
+          <select class="form-input">
+            <option>All Students</option>
+            <option>All Staff</option>
+            <option>Specific Programme</option>
+            <option>Specific Level</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label">Subject</label>
+          <input type="text" placeholder="Enter subject" class="form-input">
+        </div>
       </div>
-      <div class="overflow-x-auto rounded-xl border border-gray-200"><table class="min-w-full text-sm"><thead class="bg-gray-900 text-left text-white"><tr><th class="px-4 py-3">No</th><th class="px-4 py-3">Sender ID</th><th class="px-4 py-3">Message</th><th class="px-4 py-3">Date</th><th class="px-4 py-3">Read</th><th class="px-4 py-3">Action</th></tr></thead><tbody id="messageRows" class="divide-y divide-gray-200"></tbody></table></div>
-    </section>
+      <div class="mb-6">
+        <label class="form-label">Message</label>
+        <textarea rows="4" placeholder="Enter message content" class="form-input"></textarea>
+      </div>
+
+      <div class="flex gap-4 mb-6">
+        <button class="btn-primary">Send Email</button>
+        <button class="btn-secondary">Send SMS</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Sender</th>
+            <th>Subject</th>
+            <th>Recipient</th>
+            <th>Type</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2024-06-20</td>
+            <td>System Admin</td>
+            <td>Exam Schedule Update</td>
+            <td>All Students</td>
+            <td>Email</td>
+            <td><span class="status-badge status-active">Sent</span></td>
+          </tr>
+          <tr>
+            <td>2024-06-19</td>
+            <td>Registry</td>
+            <td>Registration Reminder</td>
+            <td>All Students</td>
+            <td>SMS</td>
+            <td><span class="status-badge status-active">Sent</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
+    </div>
   </main>
-  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200"><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</footer>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
   <script>
-    const messages = [
-      { id: '01114097D', text: 'Sir, I am a student and need help with my portal access.', date: '07/11/2016', read: false },
-      { id: '01149089D', text: "Please I can't access my course registration.", date: '07/13/2016', read: false },
-      { id: '01158285D', text: 'Please my date of birth is incorrect.', date: '07/15/2016', read: false },
-      { id: '01154332D', text: 'I want to know the status of my complaint.', date: '07/15/2016', read: false }
-    ];
-    function render() {
-      const query = search.value.trim().toLowerCase();
-      const rows = messages.filter(item => Object.values(item).join(' ').toLowerCase().includes(query));
-      messageRows.innerHTML = rows.map((item, index) => `<tr class="${index % 2 ? 'bg-gray-50' : 'bg-white'}"><td class="px-4 py-3">${index + 1}</td><td class="px-4 py-3">${item.id}</td><td class="px-4 py-3">${item.text}</td><td class="px-4 py-3">${item.date}</td><td class="px-4 py-3"><input data-id="${item.id}" type="checkbox" ${item.read ? 'checked' : ''}></td><td class="px-4 py-3"><button class="text-[#004D20]" onclick="alert('${item.text.replace(/'/g, "\\'")}')">Detail</button></td></tr>`).join('');
-    }
-    search.addEventListener('input', render);
-    markRead.addEventListener('click', () => { document.querySelectorAll('tbody input:checked').forEach(input => { const item = messages.find(message => message.id === input.dataset.id); if (item) item.read = true; }); render(); });
-    render();
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Messages');
+    });
   </script>
 </body>
 </html>

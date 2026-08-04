@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for quality assurance | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Quality Assurance | Telligent University College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="financeOffice" data-header-title="Quality Assurance">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1 bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Quality Assurance Dashboard</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-award text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Accreditation</h3>
+          <p class="text-sm text-slate-500">Manage accreditation status</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-clipboard-list text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Standards</h3>
+          <p class="text-sm text-slate-500">View quality standards</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-clipboard-check text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Compliance</h3>
+          <p class="text-sm text-slate-500">View compliance reports</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-book text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Curriculum Review</h3>
+          <p class="text-sm text-slate-500">Review curriculum quality</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-chalkboard-user text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Faculty Evaluation</h3>
+          <p class="text-sm text-slate-500">Evaluate faculty performance</p>
+        </div>
+        <div class="border border-slate-200 rounded-lg p-4 hover:bg-slate-50 transition cursor-pointer">
+          <i class="fa-solid fa-chart-line text-2xl text-slate-500 mb-2"></i>
+          <h3 class="font-medium text-slate-800">Quality Reports</h3>
+          <p class="text-sm text-slate-500">View quality metrics</p>
+        </div>
+      </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Quality Assurance');
+    });
+  </script>
+</body>
+</html>

@@ -1,32 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notices | Faculty Members</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for notices | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Notices | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen flex flex-col">
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md"><h1 class="text-xl font-bold uppercase">Faculty Members</h1></header>
-  <main class="flex-grow max-w-4xl mx-auto w-full px-4 py-6">
-    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">
-      <h2 class="text-lg font-bold text-[#004D20] mb-4">Faculty Notices</h2>
-      <div class="space-y-3">
-        <article class="rounded-xl border border-gray-200 p-4 hover:border-[#004D20] transition">
-          <h3 class="font-semibold text-gray-900">Grade Submission Deadline</h3>
-          <p class="text-xs text-gray-500 mt-1">Posted: 01 Jun 2026</p>
-          <p class="text-sm text-gray-600 mt-2">All faculty members must submit end-of-semester grades by 15 June 2026.</p>
-        </article>
-        <article class="rounded-xl border border-gray-200 p-4 hover:border-[#004D20] transition">
-          <h3 class="font-semibold text-gray-900">Staff Development Workshop</h3>
-          <p class="text-xs text-gray-500 mt-1">Posted: 28 May 2026</p>
-          <p class="text-sm text-gray-600 mt-2">A teaching methodology workshop will be held on 10 June 2026 at the main auditorium.</p>
-        </article>
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="default" data-header-title="Notices">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Notices</h2>
+      
+      <div class="space-y-4" id="notices-container">
+        <!-- Populated by JavaScript -->
       </div>
-      <a href="Faculty Members.html" class="inline-block mt-6 text-sm text-[#004D20] hover:underline">Back to Home</a>
+    </div>
+      </section>
     </div>
   </main>
-  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t"><p><span class="font-semibold text-[#004D20]">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p></footer>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Notices');
+      
+      const container = document.getElementById('notices-container');
+      
+      if (MockData.notifications.length === 0) {
+        container.innerHTML = '<p class="text-center text-slate-400 py-8">No notices available</p>';
+      } else {
+        container.innerHTML = MockData.notifications.map(n => `
+          <div class="p-4 border border-slate-200 rounded-lg ${!n.read ? 'bg-slate-50' : ''}">
+            <div class="flex items-start justify-between">
+              <div>
+                <h3 class="font-medium text-slate-800">${n.title}</h3>
+                <p class="text-sm text-slate-600 mt-1">${n.message}</p>
+                <p class="text-xs text-slate-400 mt-2">${n.date}</p>
+              </div>
+              ${!n.read ? '<span class="w-2 h-2 bg-red-500 rounded-full"></span>' : ''}
+            </div>
+          </div>
+        `).join('');
+      }
+    });
+  </script>
 </body>
 </html>

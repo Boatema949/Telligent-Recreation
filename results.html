@@ -3,90 +3,81 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Examination Result Reports | School Of Engineering</title>
+  <meta name="description" content="Telligent University College portal for results | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Results | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] text-gray-800">
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="academicDean" data-header-title="Results">
 
-  <header class="bg-[#004D20] text-white px-6 py-4 shadow-md">
-    <h1 class="text-xl font-bold uppercase">School Of Engineering</h1>
-  </header>
+  <div id="header-container"></div>
 
-  <main class="max-w-6xl mx-auto px-4 py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Results Management</h2>
       
-      <div class="lg:col-span-2 bg-[#D4EDDA] rounded-xl shadow-sm border border-gray-200 p-6">
-        <h2 class="text-lg font-bold text-gray-700 mb-6">Examination Result Reports</h2>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Semester</label>
-            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none">
-              <option>2015/2016, First</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Program</label>
-            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none">
-              <option>B. TECH. AUTOMOBILE ENGINEERING</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Major</label>
-            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none">
-              <option>-All Majors-</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Session</label>
-            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none">
-              <option>-All Sessions-</option>
-            </select>
-          </div>
-          <div class="md:col-span-2">
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Level</label>
-            <select class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none">
-              <option>-All Levels-</option>
-            </select>
-          </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div>
+          <label class="form-label">Student ID</label>
+          <input type="text" placeholder="Enter student ID" class="form-input">
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-blue-600 font-semibold text-sm">
-          <a href="#" class="hover:underline p-2">Semester Report</a>
-          <a href="#" class="hover:underline p-2">Semester Report With Resit</a>
-          <a href="#" class="hover:underline p-2">Comprehensive Report</a>
-          <a href="#" class="hover:underline p-2">Comprehensive Report With Resit</a>
-          <a href="#" class="hover:underline p-2">Sem. GPA Summary</a>
-          <a href="#" class="hover:underline p-2">Total GPA Summary</a>
-          <a href="#" class="hover:underline p-2">Results List</a>
-          <a href="#" class="hover:underline p-2">(Cross Results)</a>
-          <a href="#" class="hover:underline p-2">Broadsheet</a>
-          <a href="#" class="hover:underline p-2">Grade Status Report</a>
-        </div>
-        
-        <div class="mt-8">
-            <button class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-8 py-2 rounded-lg font-semibold transition">Back</button>
+        <div>
+          <label class="form-label">Academic Year</label>
+          <select class="form-input">
+            <option>2025/2026</option>
+            <option>2024/2025</option>
+          </select>
         </div>
       </div>
 
-      <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 h-fit">
-        <h2 class="text-lg font-bold text-gray-700 mb-6">Individual Report</h2>
-        <div class="mb-4">
-            <label class="block text-xs font-bold text-gray-500 uppercase mb-2">Student ID</label>
-            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg outline-none">
-        </div>
-        <div class="flex gap-4 text-blue-600 font-semibold text-sm mt-6">
-            <a href="#" class="hover:underline">Scholastic</a>
-            <a href="#" class="hover:underline">Broadsheet</a>
-        </div>
-      </div>
+      <button class="btn-primary mb-6">View Results</button>
 
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Course Code</th>
+            <th>Course Name</th>
+            <th>Credit</th>
+            <th>Grade</th>
+            <th>GPA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>CENG 201</td>
+            <td>Programming I</td>
+            <td>3</td>
+            <td>B</td>
+            <td>3.5</td>
+          </tr>
+          <tr>
+            <td>CENG 202</td>
+            <td>Programming II</td>
+            <td>3</td>
+            <td>A</td>
+            <td>4.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+      </section>
     </div>
   </main>
 
-  <footer class="text-center text-xs text-gray-400 mt-12 pb-8">
-    iCampus! Powered by Telligent (GH) Systems Ltd.
-  </footer>
+  <div id="footer-container"></div>
 
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Results');
+    });
+  </script>
 </body>
 </html>

@@ -1,123 +1,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billing | School Of Engineering</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Telligent University College portal for student billing | telligent university college.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <title>Student Billing | Telligent University College</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/main.css" />
 </head>
-<body class="bg-[#F3F4F6] font-sans antialiased text-gray-800 min-h-screen">
-  <header class="bg-[#004D20] text-white px-4 md:px-8 py-4 shadow-md flex justify-between items-center">
-    <h1 class="text-xl md:text-2xl font-bold uppercase tracking-wide">Billing</h1>
-    <div class="flex items-center gap-4">
-      <button class="relative text-gray-200 hover:text-white p-1 focus:outline-none">
-        <i class="fa-solid fa-bell text-lg"></i>
-        <span class="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#004D20]"></span>
-      </button>
-      <div class="flex items-center gap-2 text-sm text-gray-200">
-        <span>Mr. Emmanuel Dwamena</span>
-        <i class="fa-solid fa-caret-down"></i>
-      </div>
-    </div>
-  </header>
-  <main class="max-w-7xl mx-auto px-4 py-6">
-    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6">
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
+<body class="bg-slate-100 font-sans antialiased text-slate-800 min-h-screen" data-page-context="financeOffice" data-header-title="Student Billing">
+
+  <div id="header-container"></div>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 md:py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <aside id="sidebar-container" class="w-full lg:w-64 shrink-0"></aside>
+      <section class="flex-1">
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+      <h2 class="text-lg font-bold text-slate-800 mb-4">Student Billing</h2>
+      
+      <form id="billing-form" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div>
-          <h2 class="text-2xl font-bold text-gray-900">Billing Dashboard</h2>
-          <p class="text-sm text-gray-500">Monitor invoices, outstanding balances and payment status.</p>
+          <label class="form-label">Student ID</label>
+          <input id="bill-student" type="text" placeholder="Enter student ID" class="form-input">
         </div>
-        <button id="generateInvoice" class="inline-flex items-center gap-2 rounded-full bg-[#004D20] px-5 py-3 text-sm font-semibold text-white hover:bg-[#003816] transition">
-          <i class="fa-solid fa-file-invoice-dollar"></i>
-          Generate Invoice
-        </button>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-3 mb-6">
-        <div class="rounded-2xl border border-[#D1FAE5] bg-[#ECFDF5] p-4">
-          <p class="text-sm text-[#166534]">Invoices Issued</p>
-          <p class="mt-2 text-3xl font-bold text-[#065F46]">128</p>
+        <div>
+          <label class="form-label">Academic Year</label>
+          <select class="form-input">
+            <option>2025/2026</option>
+            <option>2024/2025</option>
+          </select>
         </div>
-        <div class="rounded-2xl border border-[#DBEAFE] bg-[#EFF6FF] p-4">
-          <p class="text-sm text-[#1D4ED8]">Payments Received</p>
-          <p class="mt-2 text-3xl font-bold text-[#1D4ED8]">97</p>
+        <div>
+          <label class="form-label">Billing Mode</label>
+          <select class="form-input">
+            <option>Per Student</option>
+            <option>All Students</option>
+            <option>Programme</option>
+            <option>Level</option>
+          </select>
         </div>
-        <div class="rounded-2xl border border-[#FCE7F3] bg-[#FFF1F2] p-4">
-          <p class="text-sm text-[#9D174D]">Outstanding</p>
-          <p class="mt-2 text-3xl font-bold text-[#9D174D]">31</p>
+        <div>
+          <label class="form-label">Amount (GHS)</label>
+          <input id="bill-amount" type="number" value="1200" class="form-input">
         </div>
+      </form>
+
+      <div class="flex gap-4">
+        <button id="bill-btn" class="btn-primary">Bill Student</button>
+        <button type="button" class="btn-secondary">Cancel</button>
       </div>
-      <div class="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <input id="billingSearch" type="text" placeholder="Search billing records..." class="w-full sm:w-2/3 rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none" />
-        <select id="billingStatus" class="w-full sm:w-auto rounded-xl border border-gray-300 px-4 py-3 focus:border-[#004D20] focus:ring-2 focus:ring-[#004D20]/20 outline-none">
-          <option value="all">All Status</option>
-          <option value="paid">Paid</option>
-          <option value="due">Due</option>
-          <option value="overdue">Overdue</option>
-        </select>
-      </div>
-      <div class="overflow-x-auto rounded-2xl border border-gray-200">
-        <table class="min-w-full divide-y divide-gray-200 text-sm">
-          <thead class="bg-[#F3F7F4] text-left uppercase tracking-wide text-gray-500 text-xs">
-            <tr>
-              <th class="px-4 py-3">Invoice</th>
-              <th class="px-4 py-3">Student</th>
-              <th class="px-4 py-3">Amount</th>
-              <th class="px-4 py-3">Status</th>
-            </tr>
-          </thead>
-          <tbody id="billingTable" class="bg-white divide-y divide-gray-200">
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-4 py-4 font-semibold">INV-00124</td>
-              <td class="px-4 py-4">Emilia N.</td>
-              <td class="px-4 py-4">GHS 1,200</td>
-              <td class="px-4 py-4 text-green-700 font-semibold">Paid</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-4 py-4 font-semibold">INV-00125</td>
-              <td class="px-4 py-4">Daniel K.</td>
-              <td class="px-4 py-4">GHS 800</td>
-              <td class="px-4 py-4 text-amber-700 font-semibold">Due</td>
-            </tr>
-            <tr class="hover:bg-gray-50 transition">
-              <td class="px-4 py-4 font-semibold">INV-00126</td>
-              <td class="px-4 py-4">Sandra T.</td>
-              <td class="px-4 py-4">GHS 350</td>
-              <td class="px-4 py-4 text-red-700 font-semibold">Overdue</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p id="billingFeedback" class="mt-4 hidden rounded-2xl border border-green-200 bg-green-50 p-4 text-sm text-green-800"></p>
+
+      <div id="feedback-message" class="hidden mt-4 rounded-xl border p-4 text-sm"></div>
+    </div>
+      </section>
     </div>
   </main>
-  <footer class="text-center py-4 text-xs text-gray-400 bg-white border-t border-gray-200">
-    <p><span class="font-semibold text-black">iCampus!</span> Powered by Telligent (GH) Systems Ltd.</p>
-  </footer>
+
+  <div id="footer-container"></div>
+
+  <script src="data/mock-data.js"></script>
+  <script src="js/component-loader.js"></script>
+  <script src="js/functionality.js"></script>
   <script>
-    const billingSearch = document.getElementById('billingSearch');
-    const billingStatus = document.getElementById('billingStatus');
-    const billingTable = document.getElementById('billingTable');
-    const billingFeedback = document.getElementById('billingFeedback');
-
-    billingSearch.addEventListener('input', filterBilling);
-    billingStatus.addEventListener('change', filterBilling);
-
-    function filterBilling() {
-      const query = billingSearch.value.toLowerCase();
-      const status = billingStatus.value;
-      Array.from(billingTable.rows).forEach(row => {
-        const rowText = row.textContent.toLowerCase();
-        const rowStatus = row.cells[3].textContent.trim().toLowerCase();
-        const matchesText = query === '' || rowText.includes(query);
-        const matchesStatus = status === 'all' || rowStatus === status;
-        row.style.display = matchesText && matchesStatus ? '' : 'none';
+    document.addEventListener('DOMContentLoaded', async () => {
+      await ComponentLoader.initializePage(document.body.dataset.pageContext || 'default', document.body.dataset.headerTitle || 'Student Billing');
+      
+      const billBtn = document.getElementById('bill-btn');
+      const studentInput = document.getElementById('bill-student');
+      const amountInput = document.getElementById('bill-amount');
+      
+      billBtn.addEventListener('click', () => {
+        if (!studentInput.value.trim()) {
+          App.showFeedback('Please enter a student ID', 'error');
+          return;
+        }
+        App.showFeedback(`Student ${studentInput.value} billed GHS ${Number(amountInput.value).toFixed(2)}`, 'success');
+        studentInput.value = '';
       });
-    }
-
-    document.getElementById('generateInvoice').addEventListener('click', () => {
-      billingFeedback.textContent = 'New invoice generation started.';
-      billingFeedback.classList.remove('hidden');
     });
   </script>
 </body>
